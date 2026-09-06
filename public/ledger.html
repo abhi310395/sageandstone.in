@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f1722">
+<title>Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0f1722;--card:#17222f;--txt:#eef2f6;--mut:#7d8fa3;--green:#2e9e6b;--red:#c14a32;--amber:#d99a2b;--line:#22303f}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;display:flex;justify-content:center}
+  .wrap{width:100%;max-width:430px;padding:18px 16px 40px}
+  .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+  .top h1{font-family:'Fraunces',serif;font-weight:900;font-size:1.4rem}
+  .kept{text-align:right}
+  .kept .amt{font-family:'Fraunces',serif;font-weight:900;font-size:1.5rem;color:var(--green)}
+  .kept .lbl{font-size:.7rem;color:var(--mut)}
+
+  .card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px}
+  .chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .cname{font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem}
+  .streak{font-size:.78rem;color:var(--mut)}
+  .streak b{color:var(--txt)}
+  .btn{width:100%;padding:15px;border:none;border-radius:10px;font-family:'Inter';font-weight:600;font-size:.95rem;cursor:pointer;color:#fff}
+  .btn.red{background:var(--red)}
+  .btn.amber{background:var(--amber);color:#1a1408}
+  .btn.green{background:var(--green)}
+  .btn.done{background:var(--line);color:var(--mut)}
+  .minor{width:100%;margin-top:8px;padding:9px;background:none;border:none;color:var(--mut);font-size:.78rem;cursor:pointer;text-decoration:underline}
+
+  .overlay{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;justify-content:center;align-items:center;padding:26px;text-align:center;z-index:10}
+  .overlay.on{display:flex}
+  .clock{font-family:'Fraunces',serif;font-weight:900;font-size:4rem}
+  .fact{font-family:'Fraunces',serif;font-size:1.15rem;line-height:1.5;color:#c4d1de;max-width:340px;min-height:110px;margin-top:16px;transition:opacity .3s}
+  .beat{margin-top:24px;padding:15px 32px;border:none;border-radius:10px;background:var(--green);color:#fff;font-weight:600;font-size:1.05rem;cursor:pointer;display:none}
+  .beat.on{display:block}
+  .hold{margin-top:12px;font-size:.8rem;color:var(--mut)}
+  .exit{margin-top:26px;background:none;border:none;color:#4a5b70;font-size:.78rem;cursor:pointer;text-decoration:underline}
+
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;padding:11px 20px;border-radius:30px;font-weight:600;font-size:.85rem;opacity:0;transition:opacity .4s;pointer-events:none;max-width:90%;text-align:center;z-index:20}
+  .toast.on{opacity:1}
+  .week{display:flex;gap:5px;margin-top:10px}
+  .day{flex:1;height:6px;border-radius:3px;background:var(--line)}
+  .day.hit{background:var(--green)}
+  textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--txt);font-family:'Inter';font-size:.9rem;padding:11px;min-height:74px;resize:vertical;margin-top:8px}
+  textarea:focus{outline:none;border-color:var(--mut)}
+  .jlbl{font-size:.75rem;color:var(--mut);margin-top:10px;text-transform:uppercase;letter-spacing:.05em}
+  .saved{font-size:.72rem;color:var(--green);float:right;opacity:0;transition:opacity .3s}
+  .saved.on{opacity:1}
+  .past{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;display:none}
+  .past.on{display:block}
+  .pday{margin-bottom:10px;font-size:.82rem;color:#aab8c8}
+  .pday b{color:var(--txt);display:block;font-size:.78rem;margin-bottom:2px}
+  .pday em{color:var(--mut);font-style:normal}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Ledger</h1>
+    <div class="kept"><div class="amt" id="totalKept">₹0</div><div class="lbl">money kept</div></div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="cname">🚬 Smoke-free</span><span class="streak">Day <b id="smokeDay">1</b> · <b id="smokeWins">0</b> beaten</span></div>
+    <button class="btn red" onclick="startTimer('smoke')">Craving — talk me down</button>
+    <button class="minor" onclick="slip('smoke')">I smoked one</button>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="cname">🍔 No late-night Zomato</span><span class="streak"><b id="zomWins">0</b> skipped · ₹<span id="zomSaved">0</span> kept</span></div>
+    <button class="btn amber" onclick="startTimer('zom')">Opening Zomato — stop me</button>
+    <button class="minor" onclick="slip('zom')">I ordered anyway</button>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="cname">💪 Gym / exercise</span><span class="streak"><b id="gymStreak">0</b> day streak</span></div>
+    <button class="btn green" id="gymBtn" onclick="gymDone()">I trained today</button>
+  <div class="card">
+    <div class="chead"><span class="cname">📓 Journal</span><span class="streak" id="jdate"></span><span class="saved" id="jsaved">saved ✓</span></div>
+    <div class="jlbl">Morning — today's plan</div>
+    <textarea id="jam" placeholder="What will I do today?" oninput="jSave()"></textarea>
+    <div class="jlbl">Night — achieved + tomorrow's goal</div>
+    <textarea id="jpm" placeholder="What got done? What's the goal for tomorrow?" oninput="jSave()"></textarea>
+    <button class="minor" onclick="togglePast()">show past days</button>
+    <div class="past" id="past"></div>
+  </div>
+</div>
+
+<div class="overlay" id="ov">
+  <div class="clock" id="clock">3:00</div>
+  <div class="fact" id="fact"></div>
+  <button class="beat" id="beat" onclick="beatIt()">I beat it</button>
+  <div class="hold" id="hold">Hold. Button unlocks when the wave passes.</div>
+  <button class="exit" onclick="closeOv()">exit</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const START = new Date('2026-09-04T00:00:00+05:30');
+const CIG=25, ORDER=350;
+let S={smoke:{w:[],s:[]},zom:{w:[],s:[]},gym:[],journal:{}};
+let mode='',timer=null,fadeT=null,secs=0,ri=0,deck=[];
+
+const SMOKE_FACTS=[
+  "This wave dies in 3 minutes. The cigarette costs 11 minutes of life. Terrible trade.",
+  "Your extra nicotine receptors are starving right now. Every beaten craving kills some off permanently.",
+  "The craving is your midbrain — no logic there. You, reading this, are the prefrontal cortex. The boss decides.",
+  "₹200/day = ₹6,000/month toward Germany, not smoke.",
+  "'Just one' doesn't exist for a 10-year smoker. Only zero or eight.",
+  "Nobody ever regretted the cigarette they didn't smoke.",
+  // BRAIN DAMAGE
+  "BRAIN: smoking thins your cerebral cortex — the layer that does thinking and memory. Every smoke-free day slows and partly reverses it.",
+  "BRAIN: smokers have 2x the risk of stroke. Nicotine + carbon monoxide stiffen brain arteries daily.",
+  "BRAIN: smoking shrinks the hippocampus — your memory center. Ex-smokers show measurable regrowth.",
+  "BRAIN: each cigarette spikes cortisol. You weren't calming stress, you were renting relief from stress the cigarette created.",
+  "BRAIN: smoking doubles dementia risk. Quitting before 45 removes most of that risk. You're on time.",
+  // LUNG DAMAGE
+  "LUNGS: 10 years of tar has paralyzed your cilia. They're regrowing RIGHT NOW — one cigarette freezes them again for days.",
+  "LUNGS: each puff kills alveoli — the 300 million air sacs that feed you oxygen. They don't regrow. The survivors get stronger only if you stop.",
+  "LUNGS: smoker's cough is your lungs drowning in mucus they can't clear. Week 2-4 of quitting, the cough returns — that's the cleanup crew working.",
+  "LUNGS: tar coats your airways black. Your body CAN break most of it down — but only if new tar stops arriving today.",
+  "LUNGS: COPD is irreversible and starts silently in your 30s-40s. Quitting now is the only thing that stops it. No medicine can.",
+  // LIFE AFTER QUITTING
+  "AFTER: 20 min — heart rate and BP normalize. 12 hrs — carbon monoxide gone, oxygen restored.",
+  "AFTER: 48 hrs — taste and smell nerves regenerate. Food is about to get better.",
+  "AFTER: 2 weeks — circulation and lung function jump. Stairs stop being an event.",
+  "AFTER: 3 months — lung capacity up ~10%, dopamine baseline restored. Normal life feels better than smoking ever did.",
+  "AFTER: 1 year — heart attack risk cut in HALF. 10 years — lung cancer risk cut in half. 15 years — heart risk same as a never-smoker.",
+  "AFTER: your skin, teeth, gums, hair, stamina, sleep — all upgrade within months. Free.",
+  // TRANSITION PERIOD
+  "NOW: Day 1-3 is peak withdrawal — irritability, fog, restlessness. It's nicotine leaving, not you breaking. 72 hours and chemistry is done.",
+  "NOW: cravings hit hardest at your old trigger times — after meals, driving, chai. Each trigger survived twice gets permanently weaker.",
+  "NOW: brain fog in week 1 is your acetylcholine system recalibrating. Clarity returns better than before by week 3.",
+  "NOW: bad sleep and vivid dreams for 1-2 weeks are normal — your REM sleep is repairing itself.",
+  "NOW: week 3 is the finish line of hard mode. After that, cravings drop to a few seconds, a few times a week.",
+  // EXERCISES — DO THIS NOW
+  "DO NOW: 4-7-8 breathing — inhale 4 sec, hold 7, exhale 8. Three rounds. It drops the craving AND gives your lungs the deep stretch a drag used to fake.",
+  "DO NOW: 10 slow squats or 15 pushups. Exercise cuts craving intensity for the next 50 minutes — proven in trials.",
+  "DO NOW: drink a full glass of cold water slowly. Occupies mouth + hands + resets the moment.",
+  "DO NOW: walk out of this room. Change of location breaks the trigger loop in under a minute.",
+  "DO NOW: clench your fists hard for 10 seconds, release. Repeat 3x. Muscle tension release mimics the 'relief' hit you're craving.",
+  "DO NOW: brush your teeth or chew saunf. Fresh mouth = brain marks the smoking window as closed."
+];
+const ZOM_FACTS=[
+  "You're not hungry. It's 11 PM dopamine-seeking. Your brain wants a reward, not food.",
+  "That ₹350 order = 800+ calories your body stores as fat while you sleep. You pay twice: money and gut.",
+  "Late-night eating wrecks deep sleep. Bad sleep = more cravings tomorrow — for food AND cigarettes. Break the loop here.",
+  "Drink a full glass of water. 80% of late-night 'hunger' is thirst or boredom. Check again in 3 minutes.",
+  "Close the app, and the craving fades in minutes. Order, and you'll feel worse in 40 — you know this pattern.",
+  "Every skipped order makes tomorrow's gym session actually show results. They're the same battle.",
+  "₹350 × 15 orders a month = ₹5,250. That's a flight ticket every few months eaten at midnight."
+];
+
+const store={
+  async get(k){
+    if(window.storage){try{const r=await window.storage.get(k);return r?r.value:null}catch(e){return null}}
+    try{return localStorage.getItem(k)}catch(e){return null}
+  },
+  async set(k,v){
+    if(window.storage){try{await window.storage.set(k,v);return}catch(e){}}
+    try{localStorage.setItem(k,v)}catch(e){}
+  }
+};
+
+function fmt(n){return '₹'+n.toLocaleString('en-IN')}
+function dayN(){return Math.max(0,Math.floor((Date.now()-START)/86400000))+1}
+function todayStr(d){return new Date(d||Date.now()).toDateString()}
+
+async function load(){
+  const v=await store.get('ledger3');
+  if(v){try{S=JSON.parse(v)}catch(e){}}
+  if(!S.journal)S.journal={};
+  const j=S.journal[todayStr()]||{};
+  document.getElementById('jam').value=j.am||'';
+  document.getElementById('jpm').value=j.pm||'';
+  document.getElementById('jdate').textContent=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+  render();
+}
+let jT=null;
+function jSave(){
+  clearTimeout(jT);
+  jT=setTimeout(async()=>{
+    S.journal[todayStr()]={am:document.getElementById('jam').value,pm:document.getElementById('jpm').value};
+    await save();
+    const s=document.getElementById('jsaved');s.classList.add('on');setTimeout(()=>s.classList.remove('on'),1200);
+  },600);
+}
+function togglePast(){
+  const p=document.getElementById('past');
+  p.classList.toggle('on');
+  if(!p.classList.contains('on'))return;
+  p.innerHTML='';
+  const keys=Object.keys(S.journal).filter(k=>k!==todayStr()).sort((a,b)=>new Date(b)-new Date(a)).slice(0,14);
+  if(!keys.length){p.innerHTML='<div class="pday"><em>No past entries yet.</em></div>';return}
+  for(const k of keys){
+    const e=S.journal[k];
+    const d=document.createElement('div');d.className='pday';
+    d.innerHTML='<b>'+new Date(k).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})+'</b>'
+      +(e.am?'☀️ '+e.am.replace(/</g,'&lt;')+'<br>':'')
+      +(e.pm?'🌙 '+e.pm.replace(/</g,'&lt;'):'')
+      +((!e.am&&!e.pm)?'<em>empty</em>':'');
+    p.appendChild(d);
+  }
+}
+async function save(){await store.set('ledger3',JSON.stringify(S))}
+
+function gymStreakN(){
+  const days=new Set(S.gym.map(t=>todayStr(t)));
+  let n=0,d=new Date();
+  if(!days.has(todayStr())){d.setDate(d.getDate()-1)} // streak alive if trained yesterday
+  while(days.has(d.toDateString())){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+
+function render(){
+  const kept=S.smoke.w.length*CIG + S.zom.w.length*ORDER;
+  document.getElementById('totalKept').textContent=fmt(kept);
+  document.getElementById('smokeDay').textContent=dayN();
+  document.getElementById('smokeWins').textContent=S.smoke.w.length;
+  document.getElementById('zomWins').textContent=S.zom.w.length;
+  document.getElementById('zomSaved').textContent=(S.zom.w.length*ORDER).toLocaleString('en-IN');
+  document.getElementById('gymStreak').textContent=gymStreakN();
+  const trainedToday=S.gym.some(t=>todayStr(t)===todayStr());
+  const gb=document.getElementById('gymBtn');
+  gb.textContent=trainedToday?'✓ Trained today':'I trained today';
+  gb.className='btn '+(trainedToday?'done':'green');
+  // last 7 days strip
+  const wk=document.getElementById('gymWeek');wk.innerHTML='';
+  const days=new Set(S.gym.map(t=>todayStr(t)));
+  for(let i=6;i>=0;i--){
+    const d=new Date();d.setDate(d.getDate()-i);
+    const div=document.createElement('div');
+    div.className='day'+(days.has(d.toDateString())?' hit':'');
+    wk.appendChild(div);
+  }
+}
+
+function startTimer(m){
+  mode=m;clearInterval(timer);clearTimeout(fadeT);
+  secs = m==='smoke'?180:180;
+  deck=(m==='smoke'?SMOKE_FACTS:ZOM_FACTS).slice().sort(()=>Math.random()-0.5);ri=0;
+  document.getElementById('ov').classList.add('on');
+  document.getElementById('beat').classList.remove('on');
+  document.getElementById('hold').style.display='block';
+  showFact();tick();timer=setInterval(tick,1000);
+}
+function showFact(){
+  const el=document.getElementById('fact');
+  clearTimeout(fadeT);el.style.opacity=0;
+  fadeT=setTimeout(()=>{el.textContent=deck[ri%deck.length];ri++;el.style.opacity=1},300);
+}
+function tick(){
+  document.getElementById('clock').textContent=Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
+  if(secs<180&&secs>0&&secs%9===0)showFact();
+  if(secs<=90){document.getElementById('beat').classList.add('on');document.getElementById('hold').style.display='none'}
+  if(secs<=0)clearInterval(timer);
+  secs--;
+}
+async function beatIt(){
+  clearInterval(timer);
+  S[mode].w.push(Date.now());
+  await save();render();closeOv();
+  toast(mode==='smoke' ? '+₹25 kept. Craving beaten.' : '+₹350 kept. App closed, gut thanked.');
+}
+async function slip(m){
+  S[m].s.push(Date.now());
+  await save();render();
+  toast('Logged honestly. Data, not defeat. Next one, tap the button first.');
+}
+async function gymDone(){
+  if(S.gym.some(t=>todayStr(t)===todayStr()))return;
+  S.gym.push(Date.now());
+  await save();render();
+  toast('Streak +1. Muscles + lungs + sleep, all on your side now.');
+}
+function closeOv(){clearInterval(timer);clearTimeout(fadeT);document.getElementById('ov').classList.remove('on')}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3200)}
+load();
+</script>
+</body>
+</html>
