@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRTG exit calculator | Sage &amp; Stone</title>
+<meta name="description" content="Free calculator for IT teams on PRTG: paste your device or sensor list and compare a year of PRTG at list price with flat month-to-month monitoring.">
+<meta property="og:title" content="PRTG exit calculator">
+<meta property="og:description" content="Paste your PRTG device list and see what a year costs at list price against flat month-to-month monitoring.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#0b0c0b;--mute:#6f736f;--line:#e4e6e3;--sage:#2b6a4c;--mint:#7fd1a5;--black:#0b0c0b;--w:1040px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.04em;line-height:1}
+em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--sage)}
+p{margin:0}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.wrap{max-width:var(--w);margin:0 auto;padding-inline:max(24px,4vw)}
+@media(min-width:1180px){.wrap{padding-inline:0}}
+section{padding-block:clamp(64px,9vw,120px)}
+:focus-visible{outline:2px solid var(--sage);outline-offset:4px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:20;background:#fff;padding:8px 12px}
+
+.btn{display:inline-flex;align-items:center;gap:18px;min-height:48px;padding:0 10px 0 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:500 15px Geist,system-ui,sans-serif;border:1px solid var(--ink);cursor:pointer;transition:background .3s,color .3s}
+.btn .ar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s}
+.btn:hover .ar{transform:rotate(45deg);background:var(--sage)}
+.btn.small{min-height:42px;font-size:14.5px}
+.btn[disabled]{opacity:.6;cursor:default}
+
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:24px;min-height:80px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.03em;white-space:nowrap}
+.mark{width:28px;height:28px;flex:none}
+nav .back{margin-left:auto;font-size:15px;font-weight:500;text-decoration:none}
+nav .back:hover{color:var(--sage)}
+@media(max-width:560px){nav .back{display:none}nav .btn{margin-left:auto}}
+
+.hero{padding-bottom:40px}
+.hero .mono{color:var(--mute)}
+.hero h1{font-size:clamp(44px,7vw,88px);letter-spacing:-.055em;line-height:.98;margin:22px 0 26px;max-width:14ch}
+.hero p{font-size:19px;color:#3c403c;max-width:56ch}
+
+/* calculator card */
+.calc{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);background:var(--black);color:#fff;border-radius:22px;padding:clamp(24px,4vw,48px)}
+.calc .mono{color:#8fa69a}
+.calc label{display:block;font-size:15px;color:#b9bfba;margin:0 0 8px}
+.calc .hint{font-size:13.5px;color:#7d857f;margin-top:6px}
+textarea,input,select{font:16px/1.4 Geist,system-ui,sans-serif;width:100%;min-height:46px;border-radius:12px;padding:11px 14px}
+.calc textarea,.calc input,.calc select{background:#161816;color:#fff;border:1px solid #2f3430}
+.calc textarea{min-height:140px;font:14px/1.5 "Geist Mono",ui-monospace,monospace;resize:vertical}
+.calc textarea::placeholder,.calc input::placeholder{color:#6c736d}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #3a3f3b;background:transparent;color:#fff;font:500 14.5px Geist,system-ui,sans-serif;cursor:pointer;position:relative}
+.chip:hover{border-color:var(--mint)}
+.chip.on{background:#fff;color:var(--ink);border-color:#fff}
+.chip input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0;padding:0}
+.chip:focus-within{outline:2px solid var(--mint);outline-offset:3px}
+#parsed{font-size:14px;color:var(--mint);margin-top:10px;min-height:1.5em}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.res{display:flex;flex-direction:column}
+.big{font-size:clamp(52px,6.4vw,84px);font-weight:600;letter-spacing:-.05em;line-height:1;margin:18px 0 6px}
+.sub{color:#8fa69a;font-size:15px}
+.bars{display:grid;gap:12px;margin-top:28px}
+.bar{display:grid;grid-template-columns:130px minmax(0,1fr) 84px;gap:12px;align-items:center;font-size:14px;color:#b9bfba}
+.bar i{display:block;height:8px;border-radius:8px;background:#3a3f3b;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.bar.us i{background:var(--mint)}
+.bar span:last-child{text-align:right;color:#fff;font-family:"Geist Mono",monospace;font-size:13.5px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #2b302c;margin-top:30px}
+.facts div{padding:16px 16px 0 0;font-size:14px;color:#b9bfba}
+.facts b{display:block;font-size:30px;font-weight:600;letter-spacing:-.04em;color:#fff}
+.res .btn{margin-top:28px;align-self:flex-start;background:#fff;color:var(--ink);border-color:#fff}
+.res .btn .ar{background:var(--ink);color:#fff}
+.fine{margin-top:22px;font-size:13px;color:#7d857f}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.grid2,.facts{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:96px minmax(0,1fr) 74px}}
+
+/* section header */
+.sh{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid #cfd2ce;margin-bottom:clamp(36px,5vw,60px);color:var(--mute)}
+.h2{font-size:clamp(36px,5vw,60px);letter-spacing:-.05em;line-height:1;margin-bottom:20px}
+.lede{color:var(--mute);max-width:52ch;margin-bottom:40px}
+
+/* plans */
+.plans{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid #cfd2ce}
+.plan h3{font-size:clamp(24px,2.6vw,30px);font-weight:500;letter-spacing:-.035em}
+.plan p{color:var(--mute);font-size:16px}
+.plan b{font-family:"Geist Mono",monospace;font-weight:500;font-size:16px;white-space:nowrap}
+@media(max-width:620px){.plan{grid-template-columns:minmax(0,1fr) auto}.plan p{grid-column:1/-1;grid-row:2}}
+.cmp{width:100%;border-collapse:collapse;margin-top:44px;font-size:15.5px}
+.cmp th,.cmp td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}
+.cmp th{font-weight:500;color:var(--mute)}
+.cmp td+td,.cmp th+th{text-align:right;font-family:"Geist Mono",monospace;font-size:14.5px}
+.cmp td:last-child{color:var(--sage);font-weight:500}
+.note{font-size:13.5px;color:var(--mute);margin-top:14px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.step{border-radius:20px;padding:clamp(22px,3vw,34px);color:#fff;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.step .mono{color:rgba(255,255,255,.7)}
+.step h3{font-size:clamp(26px,2.8vw,34px);font-weight:500;letter-spacing:-.04em;margin-bottom:10px}
+.step p{color:rgba(255,255,255,.85);font-size:16px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.step{min-height:0}}
+
+/* waitlist */
+.wl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:start}
+.wl h2{font-size:clamp(38px,5vw,62px);letter-spacing:-.05em}
+.wl .why{margin-top:20px;color:#3c403c;font-size:18px;max-width:38ch}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+form .full{grid-column:1/-1}
+form label{display:block;font-size:15px;font-weight:500;margin:0 0 8px}
+form input,form select{background:#f6f7f6;color:var(--ink);border:1px solid #d9dcd8}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px;margin:0}
+.check input{width:22px;height:22px;min-height:0;flex:none;margin-top:3px;padding:0;accent-color:var(--sage)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#wlmsg{font-size:15.5px;font-weight:500;min-height:1.6em;align-self:center}
+#wlmsg.ok{color:var(--sage)}
+.priv{font-size:13.5px;color:var(--mute)}
+@media(max-width:760px){.wl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:var(--black);color:#a6ada7;padding:56px 0 40px;font-size:14px}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:flex-start}
+footer a{text-decoration:none;color:#fff}
+footer p{max-width:60ch}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i,.btn .ar{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap"><nav aria-label="Main">
+    <a class="logo" href="/" aria-label="Sage &amp; Stone home">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b0c0b"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1.5" fill="#fff"/></svg>
+      Sage &amp; Stone
+    </a>
+    <a class="back" href="/">Back to the studio</a>
+    <a class="btn small" href="#waitlist">Join the waitlist <span class="ar">↗</span></a>
+  </nav></div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <span class="mono">Free tool for IT teams</span>
+    <h1>What leaving PRTG would <em>save</em> you</h1>
+    <p>Paste or upload your PRTG device or sensor list, or type your counts. You'll see a year of PRTG at list price next to the flat, month-to-month monitoring we're building. Your list is read in your browser and never sent anywhere.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="calc" id="calc">
+    <div>
+      <label for="list">Your PRTG device or sensor list</label>
+      <textarea id="list" spellcheck="false" placeholder="Paste a CSV export of a PRTG sensor or device table, or one device name per line"></textarea>
+      <div class="acts">
+        <button type="button" class="chip on" id="parse">Read my list</button>
+        <span class="chip">Upload a CSV or text file<input type="file" id="upload" accept=".csv,.txt,.tsv,text/csv,text/plain" aria-label="Upload a CSV or text file"></span>
+        <button type="button" class="chip" id="sample">Try a sample list</button>
+      </div>
+      <div id="parsed" aria-live="polite"></div>
+      <div class="grid2">
+        <div><label for="devices">Devices you monitor</label><input id="devices" type="number" min="1" step="1" inputmode="numeric" value="40"></div>
+        <div><label for="sensors">Sensors you use</label><input id="sensors" type="number" min="1" step="1" inputmode="numeric" value="400"><p class="hint">PRTG counts about 10 sensors a device.</p></div>
+        <div><label for="plan">Your PRTG licence</label>
+          <select id="plan">
+            <option value="auto">Not sure: smallest that fits</option>
+            <option value="500">PRTG 500</option>
+            <option value="1000">PRTG 1000</option>
+            <option value="2500" selected>PRTG 2500</option>
+            <option value="5000">PRTG 5000</option>
+            <option value="10000">PRTG 10000</option>
+          </select></div>
+        <div><label for="paid">Or what you pay a year, US$</label><input id="paid" type="number" min="0" step="1" inputmode="numeric" placeholder="Optional"><p class="hint">For SolarWinds, or a discounted PRTG deal.</p></div>
+      </div>
+      <p class="hint" style="margin-top:18px">It opens on a sample: 40 devices using 400 sensors on a 2,500-sensor licence.</p>
+    </div>
+
+    <div class="res" aria-live="polite">
+      <span class="mono">Your year, side by side</span>
+      <div class="big" id="save">$0</div>
+      <div class="sub" id="savelabel">saved a year, moving to a flat monthly plan</div>
+      <div class="bars">
+        <div class="bar"><span id="thName">PRTG 2500</span><i id="thBar"></i><span id="thVal"></span></div>
+        <div class="bar us"><span id="usName">Flat plan</span><i id="usBar"></i><span id="usVal"></span></div>
+      </div>
+      <div class="facts">
+        <div><b id="used">16%</b>of your licence's sensors in use</div>
+        <div><b id="fit">PRTG 500</b>smallest PRTG plan for your sensors</div>
+      </div>
+      <a class="btn" href="#waitlist" id="tolist">Join the waitlist with these numbers <span class="ar">↗</span></a>
+      <p class="fine">PRTG figures are Paessler's list prices, paid yearly, from paessler.com/pricing on 19 Dec 2026. Flat plans are our planned prices, billed month to month. The service isn't live yet.</p>
+    </div>
+  </div>
+</div>
+
+<section id="plans">
+  <div class="wrap">
+    <div class="sh"><span class="mono">(01)</span><span class="mono">Planned prices</span></div>
+    <h2 class="h2">Pay for the devices you <em>watch</em></h2>
+    <p class="lede">No block of sensors to buy up front, and no yearly or three-year contract. Stop in any month.</p>
+    <ul class="plans" id="planlist"></ul>
+    <table class="cmp">
+      <thead><tr><th>Devices</th><th>PRTG list, a year</th><th>Flat plan, a year</th></tr></thead>
+      <tbody id="cmp"></tbody>
+    </table>
+    <p class="note">PRTG rows use Paessler's own rule of about 10 sensors a device and the smallest licence for that count.</p>
+  </div>
+</section>
+
+<section id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><span class="mono">(02)</span><span class="mono">How the switch is meant to work</span></div>
+    <h2 class="h2">Move in an <em>afternoon,</em> not a project</h2>
+    <p class="lede">This is the plan for the service we're building. Sign-ups decide what comes first.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section id="waitlist" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><span class="mono">(03)</span><span class="mono">Waitlist</span></div>
+    <div class="wl">
+      <div>
+        <h2>Get told when it's <em>ready</em></h2>
+        <p class="why">We'll email you once, when you can try it. If you're happy to share your device list, we'll work out your switch plan for free.</p>
+      </div>
+      <form id="wl" novalidate>
+        <div class="full"><label for="email">Work email</label><input id="email" type="email" autocomplete="email" required></div>
+        <div><label for="tool">What you use now</label>
+          <select id="tool"><option>PRTG</option><option>SolarWinds</option><option>Both</option><option>Something else</option></select></div>
+        <div><label for="wdevices">Devices you monitor</label><input id="wdevices" type="number" min="1" step="1" inputmode="numeric"></div>
+        <div class="full"><label for="renew">When your licence renews</label><input id="renew" type="month" placeholder="e.g. 2027-03"></div>
+        <label class="check full" for="share"><input id="share" type="checkbox"> I'd share my real device list for a free switch plan.</label>
+        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" tabindex="-1" autocomplete="off"></div>
+        <div class="full" style="display:flex;flex-wrap:wrap;gap:18px;align-items:center"><button type="submit" class="btn" id="join">Join the waitlist <span class="ar">↗</span></button><span id="wlmsg" aria-live="polite"></span></div>
+        <p class="priv full">Your answers and the numbers above go to Sage &amp; Stone only. We won't share them or email you about anything else.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <p>A Sage &amp; Stone product in the making. Not linked to Paessler or SolarWinds. PRTG is a trademark of Paessler GmbH and SolarWinds is a trademark of SolarWinds Worldwide, LLC; they're named here only to compare prices.</p>
+    <a href="/">sageandstone.in</a>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script>
+{
+const S=window.SITE||{};
+const PRTG=S.prtg||[[500,200],[1000,358],[2500,742],[5000,1300],[10000,1642]];
+const PLANS=S.plans||[{n:"Starter",max:100,p:99},{n:"Team",max:300,p:249},{n:"Scale",max:1000,p:599}];
+const OVER=0.5;
+const $=i=>document.getElementById(i);
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+const n0=i=>{const v=parseFloat($(i).value);return isFinite(v)&&v>0?v:0};
+const prtgFor=s=>{for(const[c,p]of PRTG)if(s<=c)return[c,p];const l=PRTG[PRTG.length-1];return[l[0],l[1]*Math.ceil(s/l[0])]};
+const ours=d=>{for(const p of PLANS)if(d<=p.max)return[p.n,p.p];return["Scale",599+(d-1000)*OVER]};
+let last={};
+
+function calc(){
+  const d=Math.max(1,Math.round(n0("devices")||1));
+  const s=Math.max(1,Math.round(n0("sensors")||d*10));
+  const fit=prtgFor(s);
+  let lic=fit[0],m=fit[1];
+  const sel=$("plan").value;
+  if(sel!=="auto"){const row=PRTG.find(x=>x[0]===+sel);if(row&&s<=row[0]){lic=row[0];m=row[1]}}
+  const paid=n0("paid");
+  const them=paid||m*12;
+  const[pn,pp]=ours(d);const us=pp*12;const save=them-us;const max=Math.max(them,us,1);
+  $("thName").textContent=paid?"What you pay":"PRTG "+lic.toLocaleString("en-US");
+  $("usName").textContent=pn+" plan";
+  $("thBar").style.width=(them/max*100)+"%";$("usBar").style.width=(us/max*100)+"%";
+  $("thVal").textContent=money(them);$("usVal").textContent=money(us);
+  $("save").textContent=money(Math.abs(save));
+  $("savelabel").textContent=save>=0?"saved a year, moving to a flat monthly plan":"more a year on a flat plan, at this size";
+  $("used").textContent=Math.min(100,Math.round(s/lic*100))+"%";
+  $("fit").textContent="PRTG "+fit[0].toLocaleString("en-US");
+  if(!$("wdevices").dataset.touched)$("wdevices").value=d;
+  last={devices:d,sensors:s,licence:lic,yearNow:Math.round(them),yearFlat:Math.round(us)};
+}
+
+function parseList(text){
+  const lines=text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  if(!lines.length){$("parsed").textContent="The list is empty.";return}
+  const sep=[",",";","\t"].map(c=>[c,lines[0].split(c).length]).sort((a,b)=>b[1]-a[1])[0][0];
+  const split=l=>l.split(sep).map(c=>c.replace(/^"|"$/g,"").trim());
+  const head=split(lines[0]).map(h=>h.toLowerCase());
+  const di=head.findIndex(h=>/device|host|object/.test(h));
+  const si=head.findIndex(h=>/sensor/.test(h)&&!/count|#/.test(h));
+  let devices,sensors,msg;
+  if(di>=0){
+    const rows=lines.slice(1).map(split).filter(r=>r[di]);
+    devices=new Set(rows.map(r=>r[di].toLowerCase())).size;
+    if(si>=0){sensors=rows.filter(r=>r[si]).length;msg=`Found ${devices.toLocaleString("en-US")} devices and ${sensors.toLocaleString("en-US")} sensors.`}
+    else{sensors=rows.length>devices?rows.length:devices*10;msg=rows.length>devices?`Found ${devices.toLocaleString("en-US")} devices and ${sensors.toLocaleString("en-US")} sensors.`:`Found ${devices.toLocaleString("en-US")} devices and estimated 10 sensors each.`}
+  }else{
+    devices=new Set(lines.map(l=>l.toLowerCase())).size;sensors=devices*10;
+    msg=`Read ${devices.toLocaleString("en-US")} devices, one a line, and estimated 10 sensors each.`;
+  }
+  if(!devices){$("parsed").textContent="No devices found in that list.";return}
+  $("devices").value=devices;$("sensors").value=sensors;
+  $("parsed").textContent=msg+" Nothing left your browser.";
+  calc();
+}
+
+const SAMPLE=["Device,Sensor,Group,Status","core-sw-01,Ping,Network,Up","core-sw-01,SNMP Traffic Gi0/1,Network,Up","core-sw-01,SNMP CPU Load,Network,Up","fw-edge-01,Ping,Network,Up","fw-edge-01,SNMP Traffic WAN,Network,Up","dc-01,Ping,Servers,Up","dc-01,WMI CPU Load,Servers,Up","dc-01,WMI Free Disk Space,Servers,Warning","dc-01,Windows Updates Status,Servers,Up","sql-01,Ping,Servers,Up","sql-01,Microsoft SQL v2,Servers,Up","sql-01,WMI Memory,Servers,Up","web-01,HTTP,Web,Up","web-01,SSL Certificate,Web,Up"].join("\n");
+
+$("parse").addEventListener("click",()=>parseList($("list").value));
+$("sample").addEventListener("click",()=>{$("list").value=SAMPLE;parseList(SAMPLE)});
+$("upload").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+  if(f.size>5e6){$("parsed").textContent="That file is over 5 MB. Try a CSV export of the sensor table.";return}
+  f.text().then(t=>{$("list").value=t;parseList(t)}).catch(()=>{$("parsed").textContent="That file couldn't be read."})});
+for(const id of["devices","sensors","plan","paid"])$(id).addEventListener("input",calc);
+$("wdevices").addEventListener("input",()=>{$("wdevices").dataset.touched="1"});
+
+$("planlist").innerHTML=PLANS.map((p,i)=>`<li class="plan"><h3>${p.n}</h3><p>Up to ${p.max.toLocaleString("en-US")} devices${i===PLANS.length-1?", then $0.50 a device":""}</p><b>$${p.p} a month</b></li>`).join("");
+$("cmp").innerHTML=[50,100,250,500,1000].map(d=>{const[,m]=prtgFor(d*10);return `<tr><td>${d.toLocaleString("en-US")}</td><td>${money(m*12)}</td><td>${money(ours(d)[1]*12)}</td></tr>`}).join("");
+const STEPS=[["Bring","Your list","Export devices and groups from PRTG or SolarWinds and import them in one go."],["Check","Side by side","Keep your current tool running until the new alerts match the ones you rely on."],["Pay","Monthly","Add or remove devices and next month's bill follows."]];
+const shades=["#1f4d38","#2b6a4c","#3a7d5c"];
+$("steps").innerHTML=STEPS.map((s,i)=>`<div class="step" style="background:${shades[i]}"><span class="mono">${s[0]}</span><div><h3>${s[1]}</h3><p>${s[2]}</p></div></div>`).join("");
+calc();
+
+/* waitlist: posts to the Google Apps Script web app set as waitlistUrl in content.js */
+const URL_=S.waitlistUrl||"";
+$("wl").addEventListener("submit",e=>{
+  e.preventDefault();
+  const msg=$("wlmsg");msg.className="";
+  const email=$("email").value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent="Please enter a valid email.";$("email").focus();return}
+  if(!URL_){msg.textContent="The waitlist isn't open yet. Please check back soon.";return}
+  const entry={email,tool:$("tool").value,devices:parseInt($("wdevices").value)||"",renews:$("renew").value||"",shareList:$("share").checked,website:$("website").value,calc:last,page:location.pathname};
+  $("join").disabled=true;msg.textContent="Saving…";
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000);
+  fetch(URL_,{method:"POST",body:JSON.stringify(entry),signal:ctl.signal})
+    .then(r=>r.json()).then(j=>{if(!j||!j.ok)throw new Error("no");msg.className="ok";msg.textContent="You're on the list. Thanks.";$("wl").reset();delete $("wdevices").dataset.touched;calc()})
+    .catch(()=>{msg.textContent="Sorry, that didn't save. Please try again in a minute."})
+    .finally(()=>{clearTimeout(t);$("join").disabled=false});
+});
+}
+</script>
+</body>
+</html>
