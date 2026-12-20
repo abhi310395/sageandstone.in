@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
       beforeFiles: [
         { source: "/", destination: "/home.html" },
         { source: "/prtg-exit-calculator", destination: "/prtg-exit-calculator.html" },
+        { source: "/privacy", destination: "/privacy.html" },
+        { source: "/terms", destination: "/terms.html" },
       ],
     };
   },
