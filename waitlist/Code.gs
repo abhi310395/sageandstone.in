@@ -7,6 +7,10 @@
 
 var MAX_LEN = 200;
 
+// Leave empty when the script is opened from the Sheet (Extensions > Apps Script).
+// For a standalone project, put the Sheet's id here (the long part of its address).
+var SHEET_ID = '';
+
 function doPost(e) {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) return reply_({ ok: false, error: 'busy' });
@@ -21,7 +25,8 @@ function doPost(e) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return reply_({ ok: false, error: 'email' });
 
     var c = d.calc || {};
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    var book = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = book.getSheets()[0];
     sheet.appendRow([
       new Date(),
       text_(email),

@@ -39,7 +39,7 @@ window.SITE = {
   calculatorUrl: "/prtg-exit-calculator",
   /* Web app address of the Google Apps Script that saves waitlist sign-ups
      (see waitlist/README.md). Leave empty and the form says it isn't open yet. */
-  waitlistUrl: "",
+  waitlistUrl: "https://script.google.com/macros/s/AKfycbxVDXIwExdyfcoFIg8zLXIQjVyeZ5GJJfatriu3BTRZbHhasCgs3nc25Db3_iA8eBjR2Q/exec",
 
   steps: [
     { tag: "Listen", name: "Understand", text: "How your team works today, and what the software has to change." },

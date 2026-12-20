@@ -24,6 +24,13 @@ Nothing else stores them.
 Check it: open the `/exec` URL in a browser. It should say the waitlist is running.
 Then sign up once on the page with your own email and look for the new row.
 
+## If Extensions > Apps Script won't open
+
+With more than one Google account signed in to Chrome, the Sheet's Apps Script link can fail.
+Then make a standalone project at script.google.com (signed in as the Sheet's owner),
+paste `Code.gs`, set `SHEET_ID` to the Sheet's id (the long part of its address), and
+deploy it the same way. The live waitlist runs this way.
+
 ## Changing the script later
 
 After editing `Code.gs`, use **Deploy > Manage deployments > Edit > Version: New
