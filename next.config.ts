@@ -5,7 +5,10 @@ const nextConfig: NextConfig = {
   // with its words in public/content.js and pictures in public/img.
   async rewrites() {
     return {
-      beforeFiles: [{ source: "/", destination: "/home.html" }],
+      beforeFiles: [
+        { source: "/", destination: "/home.html" },
+        { source: "/prtg-exit-calculator", destination: "/prtg-exit-calculator.html" },
+      ],
     };
   },
 };

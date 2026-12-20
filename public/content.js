@@ -37,6 +37,9 @@ window.SITE = {
   prtg: [[500, 200], [1000, 358], [2500, 742], [5000, 1300], [10000, 1642]],
   plans: [{ n: "Starter", max: 100, p: 99 }, { n: "Team", max: 300, p: 249 }, { n: "Scale", max: 1000, p: 599 }],
   calculatorUrl: "/prtg-exit-calculator",
+  /* Web app address of the Google Apps Script that saves waitlist sign-ups
+     (see waitlist/README.md). Leave empty and the form says it isn't open yet. */
+  waitlistUrl: "",
 
   steps: [
     { tag: "Listen", name: "Understand", text: "How your team works today, and what the software has to change." },
