@@ -6,7 +6,7 @@ window.SITE = {
   studio: {
     statement: ["Most software is built to launch.", "Ours is built to keep ", "running", "."],
     lead: "Sage & Stone is a founder-led software studio. We build the websites, CRMs, apps and AI agents that small and growing teams run on every day.",
-    body: "A small team, led by the founder, designs it, builds it and stays on after launch. No account managers, no hand-offs, no filler features. Just software that does its job, supported Monday to Sunday, 24/7, and led by someone who has spent seven years keeping production systems up."
+    body: "A small team, led by the founder, designs it, builds it and stays on after launch. No account managers, no hand-offs, no filler features. Just software that does its job, led by someone who has spent seven years keeping production systems up."
   },
 
   services: [
@@ -45,13 +45,13 @@ window.SITE = {
     { tag: "Listen", name: "Understand", text: "How your team works today, and what the software has to change." },
     { tag: "Agree", name: "Plan", text: "Scope, screens and a price you sign off before any code is written." },
     { tag: "Make", name: "Build", text: "Working software every week, so there's never a big reveal at the end." },
-    { tag: "Keep", name: "Run", text: "Monitoring, alerts and fixes after launch, Monday to Sunday, 24/7, led by someone who has run on-call for years." }
+    { tag: "Keep", name: "Run", text: "Monitoring, alerts and fixes after launch, led by someone who has run on-call for years." }
   ],
 
   founder: {
     name: "Abhishek Singh",
     role: "Founder",
-    bio: "Seven years running production systems for enterprise healthcare and cloud platforms taught me what breaks and why. I lead a small team that builds every Sage & Stone project, and we stay on after it goes live, with support Monday to Sunday, 24/7.",
+    bio: "Seven years running production systems for enterprise healthcare and cloud platforms taught me what breaks and why. I lead a small team that builds every Sage & Stone project, and we stay on after it goes live.",
     photo: "", /* leave empty to show the brand graphic */
     links: [["LinkedIn", "https://linkedin.com/in/abhishek-singh-cloud136"], ["GitHub", "https://github.com/abhi310395"], ["X", "https://x.com/abhibuildsit"]]
   }
