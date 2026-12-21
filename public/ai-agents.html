@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agents for small and growing teams | Sage &amp; Stone</title>
+<meta name="description" content="Sage & Stone builds AI agents that handle routine orders, enquiries, documents and IT alerts, hand people the decisions, and are tested before they go live.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0b0c0b;--mute:#6f736f;--line:#e4e6e3;--sage:#2b6a4c;--mint:#7fd1a5;--black:#0b0c0b}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:24px}
+.narrow{max-width:760px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);z-index:5}
+nav{display:flex;align-items:center;gap:24px;min-height:76px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.03em}
+.logo svg{width:28px;height:28px}
+nav .links{margin-left:auto;display:flex;gap:22px;font-size:15px;font-weight:500}
+nav .links a{text-decoration:none}
+nav .links a:hover{color:var(--sage)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:12px 20px;font-size:15px;font-weight:500;transition:background .25s}
+.btn:hover{background:var(--sage)}
+.btn.line{background:#fff;color:var(--ink)}
+.btn.line:hover{background:var(--mint)}
+@media(max-width:640px){nav .links .hide{display:none}}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--sage)}
+.hero{padding-block:clamp(64px,10vw,128px) clamp(48px,7vw,88px)}
+.hero h1{margin:18px 0 26px;font-weight:600;letter-spacing:-.045em;line-height:.98;font-size:clamp(46px,7.4vw,92px);max-width:13ch}
+.hero .lead{font-size:clamp(18px,1.8vw,21px);color:#2c302d;max-width:56ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+section{padding-block:clamp(48px,7vw,88px)}
+.sh{display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding-top:14px;margin-bottom:36px}
+.h2{font-size:clamp(32px,4.4vw,54px);font-weight:600;letter-spacing:-.04em;line-height:1.03;max-width:18ch}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:44px}
+.top p{color:var(--mute);max-width:44ch}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:60px minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:start;padding:28px 0;border-bottom:1px solid #cfd2ce}
+.row small{font-family:"Geist Mono",monospace;font-size:13px;color:var(--mute);padding-top:8px}
+.row h3{font-size:clamp(22px,2.3vw,28px);font-weight:500;letter-spacing:-.03em;line-height:1.2}
+.row p{color:#4a4f4b;font-size:16.5px}
+@media(max-width:760px){.row{grid-template-columns:40px minmax(0,1fr)}.row p{grid-column:2}}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.c{border:1px solid var(--line);border-radius:20px;padding:28px;background:#fafbfa}
+.c .n{font-family:"Geist Mono",monospace;font-size:13px;color:var(--sage)}
+.c h3{margin:10px 0 8px;font-size:21px;font-weight:600;letter-spacing:-.02em}
+.c p{color:#4a4f4b;font-size:16px}
+@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}}
+.dark{background:var(--black);color:#fff}
+.dark .sh{border-color:#fff}
+.dark .mono{color:#9aa29c}
+.dark em{color:var(--mint)}
+.dark .top p,.dark .row p{color:#b9c0ba}
+.dark .rows{border-color:#fff}
+.dark .row{border-color:#2b302c}
+.dark .row small{color:#9aa29c}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.st{border-radius:18px;padding:24px;background:#e7f1ea}
+.st:nth-child(2){background:#d6e9dd}.st:nth-child(3){background:#c3dfcd}.st:nth-child(4){background:var(--sage);color:#fff}
+.st:nth-child(4) p,.st:nth-child(4) .mono{color:#dcefe3}
+.st h3{margin:8px 0 8px;font-size:20px;font-weight:600;letter-spacing:-.02em}
+.st p{font-size:15.5px;color:#36403a}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.note{margin-top:22px;color:var(--mute);font-size:15.5px}
+.founder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.founder blockquote{margin:0;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.025em;line-height:1.3;font-weight:500}
+.founder .who{margin-top:20px;color:var(--mute);font-size:15px}
+.shipped{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.shipped li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.shipped a{font-weight:600;text-decoration:none}
+.shipped a:hover{color:var(--sage)}
+.shipped span{color:var(--mute);font-size:15px;text-align:right}
+@media(max-width:760px){.founder{grid-template-columns:minmax(0,1fr)}}
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq details:first-child{border-top:1px solid var(--ink)}
+.faq summary{cursor:pointer;font-size:19px;font-weight:500;letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-family:"Geist Mono",monospace;color:var(--sage)}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:12px;color:#4a4f4b;max-width:66ch}
+.end{background:var(--black);color:#fff;border-radius:24px;padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.end h2{font-size:clamp(30px,4vw,48px);font-weight:600;letter-spacing:-.04em;line-height:1.05}
+.end em{color:var(--mint)}
+.end p{color:#b9c0ba;margin-top:14px}
+.end .cta{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.end .read{color:#fff;font-size:15px}
+@media(max-width:760px){.end{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding:26px 0 34px;font-size:13.5px;color:#7d857f;margin-top:clamp(48px,7vw,88px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+footer .fl{display:flex;gap:18px;flex-wrap:wrap}
+:focus-visible{outline:2px solid var(--sage);outline-offset:4px;border-radius:4px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Main">
+<a class="logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b0c0b"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1.5" fill="#fff"/></svg>Sage &amp; Stone</a>
+<div class="links"><a class="hide" href="/#services">Services</a><a class="hide" href="/#work">Work</a><a href="/blog/ai-agent-tests">Notes</a></div>
+<a class="btn" href="mailto:abhishek@sageandstone.in?subject=AI%20agent%20project">Let's talk <span aria-hidden="true">↗</span></a>
+</nav></div></header>
+
+<main id="main">
+<div class="wrap hero">
+  <span class="mono">Services / AI agents</span>
+  <h1>AI agents that do the routine work, and <em>know when to stop.</em></h1>
+  <p class="lead">We build agents that read your orders, enquiries, documents or alerts, handle the repeatable part, and pass a person anything that needs judgement. Every agent is tested on your real cases before it goes live, and watched like any production system after.</p>
+  <div class="cta">
+    <a class="btn" href="mailto:abhishek@sageandstone.in?subject=AI%20agent%20project">Tell us the task <span aria-hidden="true">↗</span></a>
+    <a class="btn line" style="border:1px solid var(--ink)" href="#how">How we build them</a>
+  </div>
+</div>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><span class="mono">(01)</span><span class="mono">What an agent can take off your plate</span></div>
+    <div class="top">
+      <h2 class="h2">Work that follows <em>the same steps</em> every time.</h2>
+      <p>A good first agent does one job your team repeats every day. It doesn't need to be clever. It needs to be right, fast and easy to check.</p>
+    </div>
+    <ol class="rows">
+      <li class="row"><small>01</small><h3>Enquiries and inbox</h3><p>Reads new emails, website forms and WhatsApp messages, sorts them, drafts a reply in your tone and adds the lead to your CRM. A person approves before anything is sent, until you decide otherwise.</p></li>
+      <li class="row"><small>02</small><h3>Orders and bookings</h3><p>Picks the item, quantity, date and address out of a message, checks stock or free slots, creates the order or booking and flags anything that doesn't add up.</p></li>
+      <li class="row"><small>03</small><h3>Documents and data entry</h3><p>Reads invoices, forms and PDFs into your sheet or system. Fields it isn't sure about are marked for a person, never guessed.</p></li>
+      <li class="row"><small>04</small><h3>Alerts and IT tickets</h3><p>For MSPs and IT teams: groups noisy alerts, pulls recent changes and logs, and writes a short first summary of what's wrong and who should look at it.</p></li>
+      <li class="row"><small>05</small><h3>Reports and follow-ups</h3><p>Pulls numbers from the tools you already use into a weekly summary, and reminds the right person about the leads, payments or tickets that went quiet.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="how" class="dark">
+  <div class="wrap">
+    <div class="sh"><span class="mono">(02)</span><span class="mono">Tested before it's trusted</span></div>
+    <div class="top">
+      <h2 class="h2">How we keep an agent from <em>getting it wrong.</em></h2>
+      <p>A demo that works on three examples proves very little. What matters is how the agent behaves on the hundredth message, the odd one, and the one written in a hurry.</p>
+    </div>
+    <ol class="rows">
+      <li class="row"><small>01</small><h3>A test set from your real cases</h3><p>Before we build, we collect past emails, orders or tickets from your business, with personal details removed, and write down what a good answer looks like for each. That list is the agent's exam.</p></li>
+      <li class="row"><small>02</small><h3>Scored on every change</h3><p>Each new version runs against the full test set. If a prompt tweak or a model update makes the score drop, it doesn't go live. You see the score, not just a demo.</p></li>
+      <li class="row"><small>03</small><h3>Clear limits</h3><p>The agent knows exactly what it may do and what it may not. Anything outside that list, or anything it's unsure about, goes to a person with the reason attached.</p></li>
+      <li class="row"><small>04</small><h3>Approval for actions that matter</h3><p>Sending, paying, deleting and changing customer records need a person's yes by default. We relax that only for the steps where the results have earned it.</p></li>
+      <li class="row"><small>05</small><h3>A record of every run</h3><p>What it read, what it decided and what it did, kept where you can check it. When something goes wrong, you can see exactly why.</p></li>
+    </ol>
+    <p class="note" style="color:#9aa29c">More on this in <a href="/blog/ai-agent-tests" style="color:#fff">Why your AI agent needs tests before it goes live</a>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh"><span class="mono">(03)</span><span class="mono">Running cost</span></div>
+    <div class="top">
+      <h2 class="h2">Cheap to run, <em>month after month.</em></h2>
+      <p>AI usage is billed by the amount of text processed. A careless agent can cost many times what it needs to. We design for the monthly bill from day one.</p>
+    </div>
+    <div class="cards">
+      <div class="c"><span class="n">01</span><h3>The right model for each step</h3><p>Sorting and pulling out details go to a small, fast model. Only the hard cases move up to a larger one, and only when the small one isn't confident.</p></div>
+      <div class="c"><span class="n">02</span><h3>Short, focused prompts</h3><p>The agent sees the part of the document it needs, not the whole thing. Instructions that repeat on every run are stored and reused where the provider allows it.</p></div>
+      <div class="c"><span class="n">03</span><h3>Plain code where code works</h3><p>Dates, totals, lookups and rules don't need AI. Ordinary code does them for free and never gets them wrong.</p></div>
+      <div class="c"><span class="n">04</span><h3>A cost estimate and a cap</h3><p>Before the build you get an estimate of the monthly running cost. After launch there's a spending limit and an alert, so there are no surprise bills.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><span class="mono">(04)</span><span class="mono">Built to keep running</span></div>
+    <div class="cards">
+      <div class="c"><span class="n">Long jobs</span><h3>Picks up where it stopped</h3><p>Work that takes hours, like going through a backlog or moving records between systems, is split into steps with saved progress. If something fails halfway, it resumes instead of starting over.</p></div>
+      <div class="c"><span class="n">Monitoring</span><h3>Watched like production</h3><p>Errors, slow runs and unusual spending raise an alert. Every week we check a sample of the agent's decisions by hand.</p></div>
+      <div class="c"><span class="n">Mistakes</span><h3>Every mistake becomes a test</h3><p>When the agent gets something wrong, you get a short note on what happened and what changed. The case goes into the test set, so the same mistake can't quietly come back.</p></div>
+      <div class="c"><span class="n">Your data</span><h3>Only the access it needs</h3><p>Read-only wherever possible, personal details kept out of prompts where the task allows, and model providers and settings that don't train on your data, named in writing. You own the code, the prompts and the test set.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><span class="mono">(05)</span><span class="mono">How a project runs</span></div>
+    <div class="steps">
+      <div class="st"><span class="mono">Step 1</span><h3>Pick one task</h3><p>We choose the job worth automating first and collect real examples of it.</p></div>
+      <div class="st"><span class="mono">Step 2</span><h3>Prototype</h3><p>A working version on your examples, with its test score and a running cost estimate.</p></div>
+      <div class="st"><span class="mono">Step 3</span><h3>Pilot</h3><p>It works alongside your team. A person checks every result before it counts.</p></div>
+      <div class="st"><span class="mono">Step 4</span><h3>Live</h3><p>Checks are relaxed only where the results earned it. Monitoring and fixes continue.</p></div>
+    </div>
+    <p class="note">Typical first project: [timeline, for example 3 to 4 weeks] from first call to pilot. Pricing: [starting price or "fixed quote after the first call"].</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><span class="mono">(06)</span><span class="mono">Who builds it</span></div>
+    <div class="founder">
+      <div>
+        <blockquote>"I've spent seven years in enterprise operations: watching alerts, running incidents and writing the root-cause report after something broke, most recently for healthcare systems. I build agents with the same habit. Assume it will fail somehow, find out before your customers do, and write down what changed."</blockquote>
+        <p class="who">Abhishek Singh, founder. Every Sage &amp; Stone project is built by me, and I stay on after launch.</p>
+      </div>
+      <div>
+        <span class="mono">Software I've shipped and still run</span>
+        <ul class="shipped" style="margin-top:14px">
+          <li><a href="https://apps.apple.com/in/app/upright-pots-tracker/id6787160633">Upright ↗</a><span>iOS app with subscriptions, live on the App Store</span></li>
+          <li><a href="/prtg-exit-calculator">PRTG exit calculator ↗</a><span>Monitoring cost calculator for IT teams</span></li>
+          <li><a href="https://codename.co.in">CODENAME ↗</a><span>Made-to-order store with online checkout</span></li>
+          <li><span style="color:var(--ink);font-weight:600">[AI agent example]</span><span>[Add an agent you've built, with the client's permission]</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap narrow">
+    <div class="sh"><span class="mono">(07)</span><span class="mono">Questions</span></div>
+    <div class="faq">
+      <details><summary>Will an agent replace my staff?</summary><p>That's rarely the goal. An agent takes the repetitive part of a job, like typing details from one place into another, so your people spend their time on customers and decisions.</p></details>
+      <details><summary>What happens when it makes a mistake?</summary><p>It will, sometimes, like any person or system. That's why risky actions need approval, every run is recorded, and each mistake is added to the test set with a fix. You'll know what happened and what changed.</p></details>
+      <details><summary>Which AI models do you use?</summary><p>We aren't tied to one provider. We pick per step, based on accuracy on your test set, cost and where your data can go, and we tell you which ones we chose and why.</p></details>
+      <details><summary>Do I need special software?</summary><p>Usually not. Agents work with the email, sheets, CRM, WhatsApp or ticketing tools you already use, through their official connections where they exist.</p></details>
+      <details><summary>Can we start small?</summary><p>Yes, and we recommend it. One task, measured properly, tells you more than a big plan. If it works, we add the next one.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="end">
+    <div>
+      <h2>Have a task that eats <em>hours</em> every week?</h2>
+      <p>Send a short description and a few real examples. We'll tell you honestly whether an agent is the right fix, or whether a simpler tool would do.</p>
+    </div>
+    <div class="cta">
+      <a class="btn line" href="mailto:abhishek@sageandstone.in?subject=AI%20agent%20project">Email abhishek@sageandstone.in <span aria-hidden="true">↗</span></a>
+      <a class="read" href="/blog/ai-agent-tests">Read: Why your AI agent needs tests →</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Sage &amp; Stone</span><span class="fl"><a href="/">Home</a><a href="/blog/ai-agent-tests">Notes</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span></div></footer>
+</body>
+</html>

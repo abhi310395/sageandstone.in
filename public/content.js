@@ -13,7 +13,7 @@ window.SITE = {
     { name: "CRMs and internal tools", text: "Leads, customers, follow-ups and the owner's numbers in one place, shaped around how your team already sells and serves." },
     { name: "Websites", text: "Fast, clear sites that explain what you do in seconds and turn visitors into enquiries and bookings." },
     { name: "Mobile apps", text: "iOS and Android apps taken all the way to the store, with subscriptions, payments and Apple Health where you need them." },
-    { name: "AI agents", text: "Agents that read orders, enquiries or alerts, do the routine part and hand a person what needs a decision." },
+    { name: "AI agents", text: "Agents that read orders, enquiries or alerts, do the routine part and hand a person what needs a decision.", url: "/ai-agents" },
     { name: "Monitoring and support", text: "Alerts, fixes and clear incident reports after launch, so the software keeps working when you're busy." }
   ],
 

@@ -409,7 +409,7 @@ $('statement').innerHTML=`<span class="ln"><span>${esc(st[0])}</span></span> <sp
 $('slead').textContent=S.studio.lead;$('sbody').textContent=S.studio.body;
 
 /* services */
-$('rows').innerHTML=S.services.map((s,i)=>`<li class="row rv"><small>${String(i+1).padStart(2,'0')}</small><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></li>`).join('');
+$('rows').innerHTML=S.services.map((s,i)=>`<li class="row rv"><small>${String(i+1).padStart(2,'0')}</small><h3>${s.url?`<a href="${esc(s.url)}" style="text-decoration:none">${esc(s.name)} <span aria-hidden="true">↗</span></a>`:esc(s.name)}</h3><p>${esc(s.text)}</p></li>`).join('');
 
 /* work */
 $('grid').innerHTML=S.work.map(w=>{const host=w.url?w.url.replace(/^https?:\/\//,'').split('/')[0]:'';

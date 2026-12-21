@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
         { source: "/prtg-exit-calculator", destination: "/prtg-exit-calculator.html" },
         { source: "/privacy", destination: "/privacy.html" },
         { source: "/terms", destination: "/terms.html" },
+        { source: "/ai-agents", destination: "/ai-agents.html" },
+        { source: "/blog/ai-agent-tests", destination: "/blog/ai-agent-tests.html" },
       ],
     };
   },

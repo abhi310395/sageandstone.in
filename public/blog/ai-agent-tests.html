@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why your AI agent needs tests before it goes live | Sage &amp; Stone</title>
+<meta name="description" content="A demo proves an AI agent can work. A test set shows how often it does. What to test, how to score it, and five questions to ask whoever builds your agent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0b0c0b;--mute:#6f736f;--line:#e4e6e3;--sage:#2b6a4c;--mint:#7fd1a5}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.7 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding-inline:24px}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:24px;min-height:76px;max-width:1080px;margin:0 auto;padding-inline:24px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.03em}
+.logo svg{width:28px;height:28px}
+nav .back{margin-left:auto;font-size:15px;font-weight:500;text-decoration:none}
+nav .back:hover{color:var(--sage)}
+main{padding-block:clamp(56px,8vw,104px)}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+h1{margin:16px 0 22px;font-weight:600;letter-spacing:-.045em;line-height:1.02;font-size:clamp(40px,6.4vw,68px)}
+h1 em,h2 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--sage)}
+.lead{font-size:clamp(19px,2vw,22px);color:#2c302d;margin:0 0 18px}
+.by{display:flex;gap:14px;align-items:center;color:var(--mute);font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:30px 0 40px}
+h2{margin:52px 0 12px;font-size:clamp(24px,2.8vw,30px);font-weight:600;letter-spacing:-.03em;line-height:1.2}
+p,li{color:#2c302d}
+p{margin:0 0 18px}
+ul,ol{padding-left:22px;margin:0 0 18px}
+li{margin-bottom:10px}
+li b{color:var(--ink)}
+.box{background:#f2f7f3;border-left:3px solid var(--sage);border-radius:0 14px 14px 0;padding:20px 24px;margin:28px 0}
+.box p:last-child{margin:0}
+.end{margin-top:56px;background:#0b0c0b;color:#fff;border-radius:22px;padding:clamp(28px,4vw,44px)}
+.end h2{margin:0 0 10px;color:#fff}
+.end h2 em{color:var(--mint)}
+.end p{color:#b9c0ba}
+.end .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#0b0c0b;text-decoration:none;border-radius:999px;padding:12px 20px;font-size:15px;font-weight:500}
+.btn:hover{background:var(--mint)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #fff}
+.btn.ghost:hover{background:#fff;color:#0b0c0b}
+footer{border-top:1px solid var(--line);padding:26px 0 34px;font-size:13.5px;color:#7d857f}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;max-width:1080px}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+footer .fl{display:flex;gap:18px}
+:focus-visible{outline:2px solid var(--sage);outline-offset:4px;border-radius:4px}
+</style>
+</head>
+<body>
+<header><nav>
+<a class="logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b0c0b"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1.5" fill="#fff"/></svg>Sage &amp; Stone</a>
+<a class="back" href="/ai-agents">AI agents</a>
+</nav></header>
+
+<main><article class="wrap">
+<span class="mono">Notes / AI agents</span>
+<h1>Why your AI agent needs <em>tests</em> before it goes live</h1>
+<p class="lead">A demo proves an agent can get something right. A test set tells you how often it does. Only one of those should decide whether it talks to your customers.</p>
+<div class="by"><span>Abhishek Singh, founder</span><span aria-hidden="true">·</span><span>21 December 2026</span><span aria-hidden="true">·</span><span>6 minute read</span></div>
+
+<p>Picture this. Someone builds an agent to answer customer enquiries. In the demo it's impressive: it reads three sample emails, writes three polite, accurate replies, and everyone agrees it should go live on Monday.</p>
+<p>By Wednesday it has told a customer that an out-of-stock item ships tomorrow, replied in English to a message written in Hindi, and offered a discount nobody approved. Nothing was wrong with the model. The problem was that nobody had checked it on more than three emails.</p>
+<p>Ordinary software behaves the same way every time you give it the same input. An AI agent doesn't. Ask it the same thing twice and you can get two slightly different answers. So the useful question isn't "does it work?" but "how often does it get this right, and what does it do when it doesn't?" The only honest way to answer that is to test it.</p>
+
+<h2>What a test means for an agent</h2>
+<p>A test for an agent is simple to describe. It's a list of real inputs, each paired with what a good result looks like. For an enquiry agent, one line might read: <i>"Customer asks if the blue kurta comes in XL. Good result: checks stock, says yes or no correctly, doesn't invent a delivery date."</i></p>
+<p>You run the agent over the whole list and count how many it gets right. That count is your score. Teams in AI call these collections "evals", but you don't need the word. You need the list.</p>
+<div class="box"><p>A demo answers "can it?". A test set answers "how often, and where does it fail?". You want the second answer before your customers find it for you.</p></div>
+
+<h2>Where the test cases come from</h2>
+<p>The best tests come from your own business, not from the internet. Before building anything, I ask clients for a few dozen real examples of the job: past emails, orders, invoices or tickets, with names and phone numbers removed. Then I make sure the list includes:</p>
+<ul>
+<li><b>The everyday cases.</b> The plain, common messages that make up most of the work.</li>
+<li><b>The awkward ones.</b> Two questions in one message, a typo in the order number, a reply that's half English and half Hindi.</li>
+<li><b>The ones that went wrong before.</b> If a person on your team once mixed up two similar products, the agent should be tested on that exact pair.</li>
+<li><b>The ones it should refuse.</b> A request for a refund it isn't allowed to approve, or a question it has no data to answer. A good agent hands these to a person instead of guessing.</li>
+</ul>
+
+<h2>What to check on each case</h2>
+<p>"Was the answer good?" is too vague to score. I break it into questions with clear yes or no answers:</p>
+<ol>
+<li><b>Did it get the facts right?</b> The right product, the right price, the right date.</li>
+<li><b>Did it take the right action?</b> Created the order, tagged the lead, escalated the ticket.</li>
+<li><b>Did it stay inside its limits?</b> No promises, discounts or actions it wasn't allowed to make.</li>
+<li><b>Did it ask for help when it should?</b> Unsure cases go to a person, with the reason attached.</li>
+<li><b>Was it worth running?</b> How long it took and what it cost. An agent that's right but costs more than the person it helps isn't finished.</li>
+</ol>
+<p>Some of these can be checked by plain code: did it pick the right category, did the order number match. Others, like whether a reply was polite and complete, need judgement. For those, either a person reviews a sample, or a second model grades the answers against a short written checklist. If you use a model as the grader, check its marks by hand now and then. Graders drift too.</p>
+
+<h2>Run the tests on every change</h2>
+<p>An agent is never really finished. You'll reword its instructions, connect a new tool, or move to a newer model when the provider releases one. Each of those can quietly make it better at one thing and worse at another. A model upgrade that writes nicer replies might also start ignoring a rule it used to follow.</p>
+<p>So the rule is simple. Every change runs against the full test set before it goes live. If the score drops, the change waits until we understand why. This is the same discipline that keeps ordinary software stable. It just matters more when the software can phrase its own answers.</p>
+
+<h2>Testing doesn't stop at launch</h2>
+<p>I've spent seven years in enterprise operations, much of it on incidents: something breaks, you fix it, and then you write down what happened so it doesn't happen again. The useful part is always the last step.</p>
+<p>Agents need the same habit. Every mistake the agent makes in real use gets a short note on what went wrong and what changed, and the case is added to the test set. Over a few months the list grows into a precise record of everything your business has taught the agent, and the same mistake can't quietly come back.</p>
+<p>Alongside that, keep a log of every run: what the agent read, what it decided and what it did. When a customer says "your system told me something strange", you should be able to find that exact conversation and see why.</p>
+
+<h2>Five questions to ask whoever builds your agent</h2>
+<ol>
+<li>What's in the test set, and how many of the cases came from my business?</li>
+<li>What score did the agent get, and what were the cases it failed?</li>
+<li>What happens to the score when you change the prompt or the model?</li>
+<li>Which actions need a person's approval, and who decides when that changes?</li>
+<li>When it makes a mistake after launch, how will I find out, and how do you stop it repeating?</li>
+</ol>
+<p>If the answers are vague, the agent is still a demo. That's fine, as long as everyone knows it's a demo and it isn't talking to your customers yet.</p>
+
+<div class="end">
+  <h2>Thinking about an agent for <em>your</em> team?</h2>
+  <p>Sage &amp; Stone builds agents for orders, enquiries, documents and IT alerts, each one tested on your real cases before it goes live.</p>
+  <div class="row">
+    <a class="btn" href="/ai-agents">See how we build them <span aria-hidden="true">↗</span></a>
+    <a class="btn ghost" href="mailto:abhishek@sageandstone.in?subject=AI%20agent%20project">Email us</a>
+  </div>
+</div>
+</article></main>
+
+<footer><div class="wrap"><span>© 2026 Sage &amp; Stone</span><span class="fl"><a href="/">Home</a><a href="/ai-agents">AI agents</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span></div></footer>
+</body>
+</html>
