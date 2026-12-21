@@ -36,6 +36,12 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 section{padding-block:clamp(48px,7vw,88px)}
 .sh{display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding-top:14px;margin-bottom:36px}
+.demo{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:48px;align-items:center}
+.demo .vid{aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#0b0c0b}
+.demo iframe{width:100%;height:100%;border:0;display:block}
+.demo p{margin-top:18px;color:var(--mute);max-width:46ch}
+.demo p a{color:var(--ink);font-weight:500}
+@media(max-width:720px){.demo{grid-template-columns:minmax(0,1fr)}.demo .vid{max-width:320px}}
 .h2{font-size:clamp(32px,4.4vw,54px);font-weight:600;letter-spacing:-.04em;line-height:1.03;max-width:18ch}
 .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:44px}
 .top p{color:var(--mute);max-width:44ch}
@@ -116,6 +122,20 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
   </div>
 </div>
 
+<section style="padding-top:0" id="demo">
+  <div class="wrap">
+    <div class="sh"><span class="mono">(Demo)</span><span class="mono">Watch one work</span></div>
+    <div class="demo">
+      <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/iWoAJQtlWfI" title="AI customer service agent built in n8n, a Sage &amp; Stone demo" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div>
+        <h2 class="h2">A customer service agent, <em>built in n8n.</em></h2>
+        <p>It answers customer questions from live order and customer data, and remembers the conversation so people don't have to repeat themselves.</p>
+        <p><a href="https://youtube.com/shorts/iWoAJQtlWfI">Watch on YouTube <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section style="padding-top:0">
   <div class="wrap">
     <div class="sh"><span class="mono">(01)</span><span class="mono">What an agent can take off your plate</span></div>
@@ -172,7 +192,7 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
     <div class="sh"><span class="mono">(04)</span><span class="mono">Built to keep running</span></div>
     <div class="cards">
       <div class="c"><span class="n">Long jobs</span><h3>Picks up where it stopped</h3><p>Work that takes hours, like going through a backlog or moving records between systems, is split into steps with saved progress. If something fails halfway, it resumes instead of starting over.</p></div>
-      <div class="c"><span class="n">Monitoring</span><h3>Watched like production</h3><p>Errors, slow runs and unusual spending raise an alert, and the team watches for them Monday to Sunday, 24/7. Every week we check a sample of the agent's decisions by hand.</p></div>
+      <div class="c"><span class="n">Monitoring</span><h3>Watched like production</h3><p>Errors, slow runs and unusual spending raise an alert, and the team watches for them 24/7, with a reply to urgent issues within 4 hours. Every week we check a sample of the agent's decisions by hand.</p></div>
       <div class="c"><span class="n">Mistakes</span><h3>Every mistake becomes a test</h3><p>When the agent gets something wrong, you get a short note on what happened and what changed. The case goes into the test set, so the same mistake can't quietly come back.</p></div>
       <div class="c"><span class="n">Your data</span><h3>Only the access it needs</h3><p>Read-only wherever possible, personal details kept out of prompts where the task allows, and model providers and settings that don't train on your data, named in writing. You own the code, the prompts and the test set.</p></div>
     </div>
@@ -188,7 +208,7 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
       <div class="st"><span class="mono">Step 3</span><h3>Pilot</h3><p>It works alongside your team. A person checks every result before it counts.</p></div>
       <div class="st"><span class="mono">Step 4</span><h3>Live</h3><p>Checks are relaxed only where the results earned it. Monitoring and fixes continue.</p></div>
     </div>
-    <p class="note">Timeline and price depend on the task, so there's no fixed number. After a first call, you get a written quote with a fixed price and dates. No hourly billing, no surprises.</p>
+    <p class="note">Agents and automations start from ₹15,000 per workflow, and the final price depends on the task. After a first call, you get a written quote with a fixed price and dates. No hourly billing, no surprises.</p>
   </div>
 </section>
 

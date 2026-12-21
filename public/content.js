@@ -10,17 +10,18 @@ window.SITE = {
   },
 
   services: [
-    { name: "CRMs and internal tools", text: "Leads, customers, follow-ups and the owner's numbers in one place, shaped around how your team already sells and serves." },
-    { name: "Websites", text: "Fast, clear sites that explain what you do in seconds and turn visitors into enquiries and bookings." },
-    { name: "Mobile apps", text: "iOS and Android apps taken all the way to the store, with subscriptions, payments and Apple Health where you need them." },
-    { name: "AI agents", text: "Agents that read orders, enquiries or alerts, do the routine part and hand a person what needs a decision.", url: "/ai-agents" },
-    { name: "Monitoring and support", text: "Alerts, fixes and clear incident reports after launch, Monday to Sunday, 24/7, so the software keeps working when you're busy." }
+    { name: "CRMs and internal tools", text: "Leads, customers, follow-ups and the owner's numbers in one place, shaped around how your team already sells and serves.", from: "From ₹60,000" },
+    { name: "Websites", text: "Fast, clear sites that explain what you do in seconds and turn visitors into enquiries and bookings.", from: "From ₹25,000" },
+    { name: "Mobile apps", text: "iOS and Android apps taken all the way to the store, with subscriptions, payments and Apple Health where you need them.", from: "From ₹1,50,000" },
+    { name: "AI agents", text: "Agents that read orders, enquiries or alerts, do the routine part and hand a person what needs a decision.", url: "/ai-agents", from: "From ₹15,000 per workflow" },
+    { name: "Monitoring and support", text: "Alerts, fixes and clear incident reports after launch, 24/7. Urgent issues, like a site or app being down or an automation breaking, get a reply within 4 hours, any day of the week. Other requests get a reply within one working day. The first 30 days after launch are included.", from: "Then from ₹5,000 a month" }
   ],
 
   /* Each item shows either a real screenshot (img, in a browser frame) or a drawing (art: crm, booking, lms, phone, chart, agent, saving). */
   work: [
     { name: "Upright", what: "iOS app", text: "A POTS stand-test and symptom tracker with a doctor-ready report, live on the App Store.", img: "img/upright-store.jpg", bg: "#dcebe2", url: "https://apps.apple.com/in/app/upright-pots-tracker/id6787160633" },
     { name: "CODENAME", what: "Store", text: "A made-to-order store for leather flying jackets, with Razorpay checkout and automatic booking references.", img: "img/codename.jpg", bg: "#2a2219", url: "https://codename.co.in" },
+    { name: "Quiet Escape", what: "Booking site", text: "A direct-booking site for boutique stays in Faridabad and Dehradun, with live nightly pricing, booking requests and a staff sign-in.", img: "img/quietescape.jpg", bg: "#1a1512", url: "https://quietescape.in" },
     { name: "Paavani Medical Centre", what: "Booking system", text: "Online booking with WhatsApp confirmations, replacing phone bookings for 200+ patients a month.", art: "booking", bg: "#e4ece6", url: "" },
     { name: "Edscape", what: "Learning platform", text: "Courses, assessments and instructor dashboards for several schools.", art: "lms", bg: "#ebe7f3", url: "" }
   ],
@@ -53,6 +54,6 @@ window.SITE = {
     role: "Founder",
     bio: "Seven years running production systems for enterprise healthcare and cloud platforms taught me what breaks and why. I lead a small team that builds every Sage & Stone project, and we stay on after it goes live.",
     photo: "", /* leave empty to show the brand graphic */
-    links: [["LinkedIn", "https://linkedin.com/in/abhishek-singh-cloud136"], ["GitHub", "https://github.com/abhi310395"], ["X", "https://x.com/abhibuildsit"]]
+    links: [["GitHub", "https://github.com/abhi310395"], ["X", "https://x.com/abhibuildsit"]]
   }
 };
