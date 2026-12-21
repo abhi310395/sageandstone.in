@@ -36,6 +36,12 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 section{padding-block:clamp(48px,7vw,88px)}
 .sh{display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding-top:14px;margin-bottom:36px}
+.demo{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:48px;align-items:center}
+.demo .vid{aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#0b0c0b}
+.demo iframe{width:100%;height:100%;border:0;display:block}
+.demo p{margin-top:18px;color:var(--mute);max-width:46ch}
+.demo p a{color:var(--ink);font-weight:500}
+@media(max-width:720px){.demo{grid-template-columns:minmax(0,1fr)}.demo .vid{max-width:320px}}
 .h2{font-size:clamp(32px,4.4vw,54px);font-weight:600;letter-spacing:-.04em;line-height:1.03;max-width:18ch}
 .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:44px}
 .top p{color:var(--mute);max-width:44ch}
@@ -115,6 +121,20 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
     <a class="btn line" style="border:1px solid var(--ink)" href="#how">How we build them</a>
   </div>
 </div>
+
+<section style="padding-top:0" id="demo">
+  <div class="wrap">
+    <div class="sh"><span class="mono">(Demo)</span><span class="mono">Watch one work</span></div>
+    <div class="demo">
+      <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/iWoAJQtlWfI" title="AI customer service agent built in n8n, a Sage &amp; Stone demo" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div>
+        <h2 class="h2">A customer service agent, <em>built in n8n.</em></h2>
+        <p>It answers customer questions from live order and customer data, and remembers the conversation so people don't have to repeat themselves.</p>
+        <p><a href="https://youtube.com/shorts/iWoAJQtlWfI">Watch on YouTube <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section style="padding-top:0">
   <div class="wrap">
