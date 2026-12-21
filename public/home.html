@@ -98,6 +98,7 @@ nav .btn{min-height:42px;font-size:14.5px}
 
 /* work */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px}
+@media(min-width:721px){.grid>.card:last-child:nth-child(odd){grid-column:1/-1}.grid>.card:last-child:nth-child(odd) .img{aspect-ratio:2.4/1}}
 .card{text-decoration:none;display:flex;flex-direction:column;gap:14px}
 .card .img{aspect-ratio:1/1.08;border-radius:18px;overflow:hidden;position:relative}
 .card .img svg{width:100%;height:100%;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1)}

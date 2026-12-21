@@ -21,6 +21,7 @@ window.SITE = {
   work: [
     { name: "Upright", what: "iOS app", text: "A POTS stand-test and symptom tracker with a doctor-ready report, live on the App Store.", img: "img/upright-store.jpg", bg: "#dcebe2", url: "https://apps.apple.com/in/app/upright-pots-tracker/id6787160633" },
     { name: "CODENAME", what: "Store", text: "A made-to-order store for leather flying jackets, with Razorpay checkout and automatic booking references.", img: "img/codename.jpg", bg: "#2a2219", url: "https://codename.co.in" },
+    { name: "Quiet Escape", what: "Booking site", text: "A direct-booking site for boutique stays in Faridabad and Dehradun, with live nightly pricing, booking requests and a staff sign-in.", img: "img/quietescape.jpg", bg: "#1a1512", url: "https://quietescape.in" },
     { name: "Paavani Medical Centre", what: "Booking system", text: "Online booking with WhatsApp confirmations, replacing phone bookings for 200+ patients a month.", art: "booking", bg: "#e4ece6", url: "" },
     { name: "Edscape", what: "Learning platform", text: "Courses, assessments and instructor dashboards for several schools.", art: "lms", bg: "#ebe7f3", url: "" }
   ],
