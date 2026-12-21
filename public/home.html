@@ -168,6 +168,7 @@ input[type=range]{width:100%;height:44px;margin:6px 0 0;accent-color:#7fd1a5;cur
 footer{background:var(--black);color:#fff;padding-top:clamp(72px,10vw,130px)}
 .cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;padding-bottom:48px;border-bottom:1px solid #3a3f3b}
 .cta .mono{color:#8a918b;display:block;margin-bottom:22px}
+.cta .next{margin-top:22px;color:#a7aea8;font-size:16px;max-width:44ch}
 .cta h2{font-size:clamp(42px,6vw,80px);letter-spacing:-.055em;line-height:1}
 .cta em{color:#7fd1a5}
 .fg{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px;padding-top:44px;font-size:15px;color:#a6ada7}
@@ -233,7 +234,7 @@ footer{background:var(--black);color:#fff;padding-top:clamp(72px,10vw,130px)}
       <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b0c0b"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1.5" fill="#fff"/></svg>
       <span class="mono">Founder-led software studio<br>Est. 2026</span>
     </div>
-    <p class="tagline rv">Websites. CRMs. Apps. AI agents.</p>
+    <p class="tagline rv">Websites. CRMs. Apps. AI agents. Support after launch.</p>
     <h1 id="h1"><span class="ln"><span>Software that keeps</span></span> <span class="ln"><span>your business <em>running</em></span></span></h1>
     <div class="intro">
       <div class="rv">
@@ -251,7 +252,7 @@ footer{background:var(--black);color:#fff;padding-top:clamp(72px,10vw,130px)}
   <div class="wrap">
     <div class="sh"><span class="mono">(01)</span><span class="mono">The studio</span></div>
     <div class="studio">
-      <a class="side ul rv" href="#about">Who you work with</a>
+      <a class="side ul rv" href="#about">Meet the founder ↓</a>
       <div>
         <h2 id="statement"></h2>
         <p class="lead rv" id="slead"></p>
@@ -347,11 +348,12 @@ footer{background:var(--black);color:#fff;padding-top:clamp(72px,10vw,130px)}
       <div>
         <span class="mono">(Let's talk)</span>
         <h2><span class="ln"><span>Got something to build?</span></span> <span class="ln"><span>Let's make it <em>work.</em></span></span></h2>
+        <p class="next">Email us what you need in a few lines. We reply within a day with questions or a time to talk.</p>
       </div>
       <a class="btn line" id="ctaMail" href="mailto:abhishek@sageandstone.in?subject=New%20project">Start a project <span class="ar">↗</span></a>
     </div>
     <div class="fg">
-      <div><a class="mail ul" id="mail" href="mailto:abhishek@sageandstone.in">abhishek@sageandstone.in</a><p>Founder-led software studio with a small team. Support Monday to Sunday, 24/7, and replies to new enquiries within a day.</p></div>
+      <div><a class="mail ul" id="mail" href="mailto:abhishek@sageandstone.in">abhishek@sageandstone.in</a><p>Founder-led software studio with a small team. Replies to new enquiries within a day.</p></div>
       <div><span class="mono">Sitemap</span><ul><li><a href="#studio">Studio</a></li><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#about">About</a></li></ul></div>
       <div><span class="mono">Products</span><ul id="fprod"></ul></div>
       <div><span class="mono">Elsewhere</span><ul id="fsoc"></ul></div>
@@ -395,7 +397,7 @@ const tiles=[
  {art:'saving',w:260,bg:'#2b6a4c'},
  {art:'booking',w:320,bg:'#efeae1'}
 ];
-const bframe=(src,url,alt)=>`<div class="bf"><div class="tb"><i></i><i></i><i></i><span>${esc(url)}</span></div><img src="${esc(src)}" alt="${esc(alt||'')}" loading="lazy"></div>`;
+const bframe=(src,url,alt)=>`<div class="bf"><div class="tb" aria-hidden="true"><i></i><i></i><i></i><span>${esc(url)}</span></div><img src="${esc(src)}" alt="${esc(alt||'')}" loading="lazy"></div>`;
 const tileHtml=t=>{const w=`width:clamp(${Math.round(t.w*.68)}px,${(t.w/14.4).toFixed(1)}vw,${t.w}px);background:${t.bg}`;
   if(t.img)return `<div class="tile shot" style="${w}">${bframe(t.img,t.url,'')}</div>`;
   if(t.phone)return `<div class="tile ph" style="${w}"><div class="pf"><div><img src="${esc(t.phone)}" alt="" loading="lazy"></div></div></div>`;
@@ -413,7 +415,7 @@ $('rows').innerHTML=S.services.map((s,i)=>`<li class="row rv"><small>${String(i+
 
 /* work */
 $('grid').innerHTML=S.work.map(w=>{const host=w.url?w.url.replace(/^https?:\/\//,'').split('/')[0]:'';
-  const pic=w.img?`<div class="img shot" style="background:${esc(w.bg)}">${bframe(w.img,host,w.name)}</div>`:`<div class="img" style="background:${esc(w.bg)}">${art(w.art)}</div>`;
+  const pic=w.img?`<div class="img shot" style="background:${esc(w.bg)}">${bframe(w.img,host,w.name)}</div>`:`<div class="img" style="background:${esc(w.bg)}" aria-hidden="true">${art(w.art)}</div>`;
   return `<a class="card rv" href="${w.url?esc(w.url):'#contact'}">${pic}<div class="cap"><h3>${esc(w.name)}</h3><span class="mono" style="font-size:12px">${esc(w.what)}</span></div><p>${esc(w.text)}</p></a>`}).join('');
 
 /* products */
