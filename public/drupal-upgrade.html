@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drupal 10 to 11 upgrade | Sage &amp; Stone</title>
+<meta name="description" content="Drupal 10 stopped getting security fixes on 9 December 2026. Free check, fixed-price upgrade to Drupal 11, and monthly care for small sites and agencies.">
+<meta property="og:title" content="Drupal 10 to 11 upgrade, fixed price">
+<meta property="og:description" content="Free check first. A fixed price in writing. Tested on a copy before your live site changes.">
+<link rel="canonical" href="https://www.sageandstone.in/drupal-upgrade">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230b0c0b'/%3E%3Cpath d='M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z' fill='%237fd1a5'/%3E%3Crect x='24' y='24' width='7' height='7' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0b0c0b;--mute:#6f736f;--line:#e4e6e3;--sage:#2b6a4c;--mint:#7fd1a5;--w:1040px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.04em;line-height:1}
+em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--sage)}
+p{margin:0}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.wrap{max-width:var(--w);margin:0 auto;padding-inline:max(24px,4vw)}
+@media(min-width:1180px){.wrap{padding-inline:0}}
+section{padding-block:clamp(56px,8vw,104px)}
+:focus-visible{outline:2px solid var(--sage);outline-offset:4px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:20;background:#fff;padding:8px 12px}
+.btn{display:inline-flex;align-items:center;gap:18px;min-height:48px;padding:0 10px 0 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:500 15px Geist,system-ui,sans-serif;border:1px solid var(--ink);white-space:nowrap}
+.btn .ar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s}
+.btn:hover .ar{transform:rotate(45deg);background:var(--sage)}
+.btn.small{min-height:42px;font-size:14.5px}
+.btn.light{background:#fff;color:var(--ink);border-color:#fff}.btn.light .ar{background:var(--ink);color:#fff}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:24px;min-height:80px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.03em;white-space:nowrap}
+.mark{width:28px;height:28px;flex:none}
+nav .back{margin-left:auto;font-size:15px;font-weight:500;text-decoration:none}
+nav .back:hover{color:var(--sage)}
+@media(max-width:560px){nav .back{display:none}nav .btn{margin-left:auto}}
+.hero{padding-bottom:40px}
+.hero .mono{color:var(--mute)}
+.hero h1{font-size:clamp(42px,7vw,84px);letter-spacing:-.055em;line-height:.98;margin:22px 0 26px;max-width:15ch}
+.hero p.l{font-size:19px;color:#3c403c;max-width:58ch;margin-bottom:30px}
+.card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);background:var(--ink);color:#fff;border-radius:22px;padding:clamp(24px,4vw,48px)}
+.card .mono{color:#8fa69a}
+.card h2{font-size:clamp(30px,3.8vw,44px);font-weight:500;margin:16px 0 14px;line-height:1.05}
+.card p{color:#b9bfba;font-size:16px;max-width:46ch}
+.card .btn{margin-top:26px}
+.card ul{list-style:none;margin:0;padding:0;border-top:1px solid #2b302c}
+.card li{padding:14px 0;border-bottom:1px solid #2b302c;color:#dfe3df;font-size:16px}
+@media(max-width:860px){.card{grid-template-columns:minmax(0,1fr)}}
+.sh{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid #cfd2ce;margin-bottom:clamp(32px,5vw,56px);color:var(--mute)}
+.h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.05em;margin-bottom:20px}
+.lede{color:var(--mute);max-width:54ch;margin-bottom:40px}
+.plans{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.plan{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) 136px;gap:24px;align-items:start;padding:26px 0;border-bottom:1px solid #cfd2ce}
+.plan h3{font-size:clamp(24px,2.6vw,30px);font-weight:500;letter-spacing:-.035em}
+.plan p{color:#4c504c;font-size:16px}
+.plan b{font-family:"Geist Mono",monospace;font-weight:500;font-size:16px;white-space:nowrap;padding-top:4px;text-align:right}
+@media(max-width:680px){.plan{grid-template-columns:minmax(0,1fr) auto}.plan p{grid-column:1/-1;grid-row:2}}
+.note{font-size:14.5px;color:var(--mute);margin-top:18px;max-width:64ch}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.step{border-radius:20px;padding:clamp(22px,3vw,34px);color:#fff;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.step:nth-child(1){background:#0b0c0b}.step:nth-child(2){background:#1d3a2c}.step:nth-child(3){background:#235640}.step:nth-child(4){background:#2b6a4c}
+.step .mono{color:rgba(255,255,255,.75)}
+.step h3{font-size:clamp(25px,2.7vw,32px);font-weight:500;margin-bottom:10px}
+.step p{color:rgba(255,255,255,.88);font-size:16px}
+@media(max-width:680px){.steps{grid-template-columns:minmax(0,1fr)}.step{min-height:0}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+.two h3{font-size:24px;font-weight:500;margin-bottom:16px;letter-spacing:-.03em}
+.two ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.two li{padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:680px){.two{grid-template-columns:minmax(0,1fr)}}
+.who{max-width:62ch;font-size:19px;color:#3c403c}
+.who+.who{margin-top:16px}
+.end h2{font-size:clamp(38px,6vw,68px);letter-spacing:-.05em;margin-bottom:22px;max-width:16ch}
+.end p{max-width:52ch;color:#3c403c;font-size:18px;margin-bottom:28px}
+.end .m{margin:22px 0 0;font-size:16px}
+footer{background:var(--ink);color:#a6ada7;padding:56px 0 40px;font-size:14px}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:flex-start}
+footer a{text-decoration:none;color:#fff}
+footer p{max-width:60ch}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn .ar{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><nav aria-label="Main">
+<a class="logo" href="/" aria-label="Sage &amp; Stone home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b0c0b"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1.5" fill="#fff"/></svg>Sage &amp; Stone</a>
+<a class="back" href="/">Back to the studio</a>
+<a class="btn small" href="#check">Free check <span class="ar" aria-hidden="true">↗</span></a>
+</nav></div></header>
+
+<main id="main">
+<section class="hero"><div class="wrap">
+<p class="mono">Drupal upgrades and care</p>
+<h1>Move your site off Drupal 10, <em>safely</em></h1>
+<p class="l">Drupal 10 stopped getting security fixes on 9 December 2026. We move small and mid-size sites to Drupal 11 for a fixed price, test everything on a copy first, and can look after the site every month after that.</p>
+<a class="btn" href="#check">Get a free check <span class="ar" aria-hidden="true">↗</span></a>
+</div></section>
+
+<div class="wrap"><div class="card">
+<div>
+<p class="mono">What it means</p>
+<h2>Your site still works today. New holes just won't be fixed.</h2>
+<p>When the next Drupal security problem is announced, sites on 11 get a patch and sites on 10 don't. For most sites, moving from 10 to 11 is an update, not a rebuild. Your content and design stay.</p>
+</div>
+<div>
+<p class="mono" style="margin-bottom:16px">Usual things in the way</p>
+<ul>
+<li>A module with no Drupal 11 release yet</li>
+<li>Hosting on a PHP version older than 8.3</li>
+<li>An old database version</li>
+<li>Features that left Drupal core, such as Book or Forum</li>
+</ul>
+</div>
+</div></div>
+
+<section><div class="wrap">
+<div class="sh mono"><span>(01)</span><span>Prices</span></div>
+<h2 class="h2">One check, one <em>price</em></h2>
+<p class="lede">You know the full cost in writing before any work starts. If your site isn't a good fit for us, the check says so and you keep the notes.</p>
+<ul class="plans">
+<li class="plan"><h3>Free check</h3><p>We list what blocks the move to Drupal 11, module by module, and what it would take. You get it by email within two working days of us having what we need.</p><b>$0</b></li>
+<li class="plan"><h3>Upgrade to 11</h3><p>Backup, upgrade on a copy, your approval, then the live site. Includes module updates and 14 days of fixes for anything the upgrade broke.</p><b>from $450</b></li>
+<li class="plan"><h3>Monthly care</h3><p>Drupal and module updates, security updates within two working days, a monthly backup check, and one hour of small fixes. Stop in any month.</p><b>$150 a month</b></li>
+</ul>
+<p class="note">Upgrades are paid half at the start and half when the new version is live. Sites on Drupal 7, 8 or 9 need more work than this; ask and we'll tell you what is involved.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="sh mono"><span>(02)</span><span>How it works</span></div>
+<h2 class="h2">Your live site changes <em>last</em></h2>
+<p class="lede">Every step happens on a copy first, with a way back.</p>
+<div class="steps">
+<div class="step"><p class="mono">01 / Check</p><div><h3>See what's in the way</h3><p>Modules, theme, PHP and database, compared with what Drupal 11 needs.</p></div></div>
+<div class="step"><p class="mono">02 / Copy</p><div><h3>Upgrade a copy</h3><p>We take a backup and do the whole upgrade away from your visitors.</p></div></div>
+<div class="step"><p class="mono">03 / Approve</p><div><h3>You click through it</h3><p>Forms, logins, search and editing. You tell us when it's right.</p></div></div>
+<div class="step"><p class="mono">04 / Live</p><div><h3>Switch over</h3><p>At a quiet hour you choose, with the old version ready to put back.</p></div></div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="sh mono"><span>(03)</span><span>Who it's for</span></div>
+<div class="two">
+<div><h3>A good fit</h3><ul><li>Drupal 10 sites for charities, schools, associations and small companies</li><li>Mostly standard modules and a stable theme</li><li>Web agencies with a few old Drupal sites and no one free to upgrade them. We can work under your name.</li></ul></div>
+<div><h3>Not for us</h3><ul><li>Sites built on large amounts of custom code</li><li>Online shops with heavy custom checkout</li><li>A full redesign at the same time as the upgrade</li></ul></div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="sh mono"><span>(04)</span><span>Who does the work</span></div>
+<p class="who">Abhishek Singh, founder of Sage &amp; Stone, leads every upgrade. He spent five years at Acquia supporting companies that run Drupal: outages, failed deployments, slow pages, logins, certificates and caching. He is an Acquia Certified Drupal Specialist.</p>
+<p class="who">You deal with him directly, from the first check to the last fix.</p>
+</div></section>
+
+<section id="check" class="end" style="padding-top:0"><div class="wrap">
+<div class="sh mono"><span>(05)</span><span>Free check</span></div>
+<h2>Send the address, get a <em>straight</em> answer</h2>
+<p>Email your website address. We reply within one working day with what we can already see and the few details we need to finish the check. No passwords by email.</p>
+<a class="btn" href="mailto:abhishek@sageandstone.in?subject=Free%20Drupal%20check&amp;body=Website%20address%3A%20%0D%0AWho%20looks%20after%20the%20site%20today%3A%20%0D%0AHosting%20company%20(if%20you%20know)%3A%20%0D%0AAnything%20that%20is%20already%20broken%3A%20">Email for a free check <span class="ar" aria-hidden="true">↗</span></a>
+<p class="m">Or write to <a href="mailto:abhishek@sageandstone.in?subject=Free%20Drupal%20check">abhishek@sageandstone.in</a></p>
+</div></section>
+</main>
+
+<footer><div class="wrap row">
+<p>Sage &amp; Stone is an independent studio. It is not linked to or endorsed by the Drupal Association or Acquia. Drupal is a registered trademark of Dries Buytaert.</p>
+<span style="display:flex;gap:18px"><a href="/">sageandstone.in</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span>
+</div></footer>
+</body>
+</html>
