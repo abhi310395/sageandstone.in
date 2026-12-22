@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
       beforeFiles: [
         { source: "/", destination: "/home.html" },
         { source: "/prtg-exit-calculator", destination: "/prtg-exit-calculator.html" },
+        { source: "/drupal-upgrade", destination: "/drupal-upgrade.html" },
         { source: "/privacy", destination: "/privacy.html" },
         { source: "/terms", destination: "/terms.html" },
         { source: "/ai-agents", destination: "/ai-agents.html" },
