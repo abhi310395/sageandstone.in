@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Drupal 10 to 11 upgrade | Sage &amp; Stone</title>
-<meta name="description" content="Drupal 10 stopped getting security fixes on 9 December 2026. Free check, fixed-price upgrade to Drupal 11, and monthly care for small sites and agencies.">
-<meta property="og:title" content="Drupal 10 to 11 upgrade, fixed price">
-<meta property="og:description" content="Free check first. A fixed price in writing. Tested on a copy before your live site changes.">
+<title>Drupal security check and upgrade | Sage &amp; Stone</title>
+<meta name="description" content="Attackers used three Drupal flaws between November and December 2026. Drupal 10 support ended on 11 December. Free check, fixed-price upgrade and monthly care for small sites.">
+<meta property="og:title" content="Is your Drupal site still protected?">
+<meta property="og:description" content="What happened to Drupal since November, five questions to ask today, and a free check.">
 <link rel="canonical" href="https://www.sageandstone.in/drupal-upgrade">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,6 +60,18 @@ nav .back:hover{color:var(--sage)}
 .plan p{color:#4c504c;font-size:16px}
 .plan b{font-family:"Geist Mono",monospace;font-weight:500;font-size:16px;white-space:nowrap;padding-top:4px;text-align:right}
 @media(max-width:680px){.plan{grid-template-columns:minmax(0,1fr) auto}.plan p{grid-column:1/-1;grid-row:2}}
+.hits,.asks{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.hits li{display:grid;grid-template-columns:96px minmax(0,1.5fr) minmax(0,.8fr);gap:24px;padding:26px 0;border-bottom:1px solid #cfd2ce}
+.hits b{font-family:"Geist Mono",monospace;font-weight:500;font-size:16px;padding-top:4px}
+.hits h3,.asks h3{font-size:clamp(21px,2.2vw,26px);font-weight:500;letter-spacing:-.03em;line-height:1.15;margin-bottom:8px}
+.hits p,.asks p{color:#4c504c;font-size:16px}
+.hits .fix{font-size:14.5px;padding-top:5px}
+.hits a,.note a{text-underline-offset:3px}
+.asks{counter-reset:q}
+.asks li{counter-increment:q;display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1.15fr);gap:12px 24px;padding:22px 0;border-bottom:1px solid #cfd2ce}
+.asks li::before{content:counter(q);font-family:"Geist Mono",monospace;font-size:16px;padding-top:4px;color:var(--sage)}
+.asks h3{margin:0}
+@media(max-width:760px){.hits li{grid-template-columns:minmax(0,1fr);gap:8px}.asks li{grid-template-columns:32px minmax(0,1fr)}.asks p{grid-column:2}}
 .note{font-size:14.5px;color:var(--mute);margin-top:18px;max-width:64ch}
 .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .step{border-radius:20px;padding:clamp(22px,3vw,34px);color:#fff;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
@@ -95,17 +107,17 @@ footer p{max-width:60ch}
 
 <main id="main">
 <section class="hero"><div class="wrap">
-<p class="mono">Drupal upgrades and care</p>
-<h1>Move your site off Drupal 10, <em>safely</em></h1>
-<p class="l">Drupal 10 stopped getting security fixes on 9 December 2026. We move small and mid-size sites to Drupal 11 for a fixed price, test everything on a copy first, and can look after the site every month after that.</p>
+<p class="mono">For people who own a Drupal site</p>
+<h1>Is your Drupal site still <em>protected?</em></h1>
+<p class="l">Since mid-November, attackers have used three separate flaws in Drupal itself. On 11 December 2026, support for Drupal 10 ended. We check small sites for free, bring them up to date for a fixed price, and can keep them that way every month.</p>
 <a class="btn" href="#check">Get a free check <span class="ar" aria-hidden="true">↗</span></a>
 </div></section>
 
 <div class="wrap"><div class="card">
 <div>
 <p class="mono">What it means</p>
-<h2>Your site still works today. New holes just won't be fixed.</h2>
-<p>When the next Drupal security problem is announced, sites on 11 get a patch and sites on 10 don't. For most sites, moving from 10 to 11 is an update, not a rebuild. Your content and design stay.</p>
+<h2>Your site can look fine and still be open.</h2>
+<p>These attacks don't have to change how a site looks. The fix is an update, and someone has to install it. Drupal 10 got one extra fix after its end date, version 10.6.24. Drupal's advice is to move to 11.4 or newer. For most sites, moving from 10 to 11 is an update, not a rebuild. Your content and design stay.</p>
 </div>
 <div>
 <p class="mono" style="margin-bottom:16px">Usual things in the way</p>
@@ -118,20 +130,45 @@ footer p{max-width:60ch}
 </div>
 </div></div>
 
-<section><div class="wrap">
-<div class="sh mono"><span>(01)</span><span>Prices</span></div>
+<section id="attacks" style="padding-bottom:0"><div class="wrap">
+<div class="sh mono"><span>(01)</span><span>What happened</span></div>
+<h2 class="h2">Three flaws, all <em>used</em></h2>
+<p class="lede">Drupal's own security team confirmed that each of these was used against real sites.</p>
+<ul class="hits">
+<li><b>18 Nov</b><div><h3>Someone could take over the site</h3><p>If the setup page used to install Drupal was left open, a stranger could run it again and take control, without a password. It affected sites with certain setups, not every site.</p></div><p class="fix">Fixed in 10.6.22, 11.3.22, 11.4.13. <a href="https://www.drupal.org/sa-core-2026-017">Drupal notice</a></p></li>
+<li><b>25 Nov</b><div><h3>The same door, a second way in</h3><p>Some sites with an unusual or unfinished install were still open after the first fix. The admin screens don't show it.</p></div><p class="fix">Fixed in 10.6.23, 11.3.23, 11.4.14. <a href="https://www.drupal.org/sa-core-2026-019">Drupal notice</a></p></li>
+<li><b>16 Dec</b><div><h3>Private data could be read</h3><p>On sites with a feature called JSON:API installed, a visitor could read information that should be hidden, without logging in. On 21 December Drupal said attacks had increased.</p></div><p class="fix">Fixed in 10.6.24, 11.4.15, 11.5.1, 12.0.1. <a href="https://www.drupal.org/sa-core-2026-020">Drupal notice</a></p></li>
+</ul>
+<p class="note">Add-ons need updates too. On 2 December alone, Drupal published <a href="https://www.thedroptimes.com/74409/drupal-45-contrib-security-advisories">45 security notices for add-on modules</a>, 14 of them critical.</p>
+</div></section>
+
+<section id="ask"><div class="wrap">
+<div class="sh mono"><span>(02)</span><span>Check it yourself</span></div>
+<h2 class="h2">Five questions to ask <em>today</em></h2>
+<p class="lede">Send these to whoever looks after your site. If you get clear answers to all five, you are in good shape and don't need us.</p>
+<ol class="asks">
+<li><h3>Which exact version of Drupal are we on?</h3><p>As of 23 December 2026, the answer should be 10.6.24, 11.4.15, 11.5.1 or 12.0.1, or a newer release of 11.4, 11.5 or 12.</p></li>
+<li><h3>Do we have JSON:API or GraphQL installed?</h3><p>If yes, when was the 16 December update installed? If it was late, ask them to check the logs and change any passwords or keys stored in the site.</p></li>
+<li><h3>Is the install page closed to the public?</h3><p>Drupal recommends this for every site, even an updated one.</p></li>
+<li><h3>Has our main admin account changed since 18 November?</h3><p>Its email address should be one you control.</p></li>
+<li><h3>When were our add-on modules last updated?</h3><p>If nobody can say, treat that as a no.</p></li>
+</ol>
+<p class="note">If a site was already broken into, updating alone does not undo it. Drupal has a <a href="https://www.drupal.org/docs/develop/security/your-drupal-site-got-hacked-now-what">guide for hacked sites</a>.</p>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+<div class="sh mono"><span>(03)</span><span>Prices</span></div>
 <h2 class="h2">One check, one <em>price</em></h2>
 <p class="lede">You know the full cost in writing before any work starts. If your site isn't a good fit for us, the check says so and you keep the notes.</p>
 <ul class="plans">
-<li class="plan"><h3>Free check</h3><p>We list what blocks the move to Drupal 11, module by module, and what it would take. You get it by email within two working days of us having what we need.</p><b>$0</b></li>
+<li class="plan"><h3>Free check</h3><p>First, the five questions above, answered for your site in plain words. Then what stands between you and Drupal 11: your theme, any module with no Drupal 11 version, and, if you have a test site, how far it has drifted from the live one. By email, within two working days of us having what we need.</p><b>$0</b></li>
 <li class="plan"><h3>Upgrade to 11</h3><p>Backup, upgrade on a copy, your approval, then the live site. Includes module updates and 14 days of fixes for anything the upgrade broke.</p><b>from $450</b></li>
-<li class="plan"><h3>Monthly care</h3><p>Drupal and module updates, security updates within two working days, a monthly backup check, and one hour of small fixes. Stop in any month.</p><b>$150 a month</b></li>
+<li class="plan"><h3>Monthly care</h3><p>We watch Drupal's security notices so you don't have to. Drupal and module updates, security updates within two working days, a monthly backup check, and one hour of small fixes. Stop in any month.</p><b>$150 a month</b></li>
 </ul>
-<p class="note">Upgrades are paid half at the start and half when the new version is live. Sites on Drupal 7, 8 or 9 need more work than this; ask and we'll tell you what is involved.</p>
+<p class="note">Upgrades are paid half at the start and half when the new version is live. Sites on Drupal 7, 8 or 9 need more work than this; ask and we'll tell you what is involved. Nobody can promise a site will never be attacked. Care means fixes go in quickly and there is a backup to return to.</p>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
-<div class="sh mono"><span>(02)</span><span>How it works</span></div>
+<div class="sh mono"><span>(04)</span><span>How it works</span></div>
 <h2 class="h2">Your live site changes <em>last</em></h2>
 <p class="lede">Every step happens on a copy first, with a way back.</p>
 <div class="steps">
@@ -143,21 +180,21 @@ footer p{max-width:60ch}
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
-<div class="sh mono"><span>(03)</span><span>Who it's for</span></div>
+<div class="sh mono"><span>(05)</span><span>Who it's for</span></div>
 <div class="two">
 <div><h3>A good fit</h3><ul><li>Drupal 10 sites for charities, schools, associations and small companies</li><li>Mostly standard modules and a stable theme</li><li>Web agencies with a few old Drupal sites and no one free to upgrade them. We can work under your name.</li></ul></div>
-<div><h3>Not for us</h3><ul><li>Sites built on large amounts of custom code</li><li>Online shops with heavy custom checkout</li><li>A full redesign at the same time as the upgrade</li></ul></div>
+<div><h3>Not for us</h3><ul><li>Sites built on large amounts of custom code</li><li>Online shops with heavy custom checkout</li><li>Cleaning up a site that was already broken into. If the check shows signs of that, we tell you at once and point you to the right help.</li><li>A full redesign at the same time as the upgrade</li></ul></div>
 </div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
-<div class="sh mono"><span>(04)</span><span>Who does the work</span></div>
+<div class="sh mono"><span>(06)</span><span>Who does the work</span></div>
 <p class="who">Abhishek Singh, founder of Sage &amp; Stone, leads every upgrade. He spent five years at Acquia supporting companies that run Drupal: outages, failed deployments, slow pages, logins, certificates and caching. He is an Acquia Certified Drupal Specialist.</p>
 <p class="who">You deal with him directly, from the first check to the last fix.</p>
 </div></section>
 
 <section id="check" class="end" style="padding-top:0"><div class="wrap">
-<div class="sh mono"><span>(05)</span><span>Free check</span></div>
+<div class="sh mono"><span>(07)</span><span>Free check</span></div>
 <h2>Send the address, get a <em>straight</em> answer</h2>
 <p>Email your website address. We reply within one working day with what we can already see and the few details we need to finish the check. No passwords by email.</p>
 <a class="btn" href="mailto:abhishek@sageandstone.in?subject=Free%20Drupal%20check&amp;body=Website%20address%3A%20%0D%0AWho%20looks%20after%20the%20site%20today%3A%20%0D%0AHosting%20company%20(if%20you%20know)%3A%20%0D%0AAnything%20that%20is%20already%20broken%3A%20">Email for a free check <span class="ar" aria-hidden="true">↗</span></a>
