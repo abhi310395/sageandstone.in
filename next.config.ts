@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
         { source: "/", destination: "/home.html" },
         { source: "/prtg-exit-calculator", destination: "/prtg-exit-calculator.html" },
         { source: "/drupal-upgrade", destination: "/drupal-upgrade.html" },
+        { source: "/design-review", destination: "/design-review.html" },
         { source: "/privacy", destination: "/privacy.html" },
         { source: "/terms", destination: "/terms.html" },
         { source: "/ai-agents", destination: "/ai-agents.html" },
