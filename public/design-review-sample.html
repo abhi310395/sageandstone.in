@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample design review: Upright | Sage &amp; Stone</title>
+<meta name="description" content="A sample design review of our own app: five decisions AI made, what each one means for users, and the prompt to fix it.">
+<meta property="og:title" content="We reviewed our own app. Here are five findings.">
+<meta property="og:description" content="A sample design review of our own app: five decisions AI made, what each one means for users, and the prompt to fix it.">
+<link rel="canonical" href="https://www.sageandstone.in/design-review/sample">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230b0c0b'/%3E%3Cpath d='M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z' fill='%237fd1a5'/%3E%3Crect x='24' y='24' width='7' height='7' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0b0c0b;--mute:#6f736f;--line:#e4e6e3;--sage:#2b6a4c;--mint:#7fd1a5;--w:1040px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.04em;line-height:1}
+em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--sage)}
+p{margin:0}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.wrap{max-width:var(--w);margin:0 auto;padding-inline:max(24px,4vw)}
+@media(min-width:1180px){.wrap{padding-inline:0}}
+section{padding-block:clamp(56px,8vw,104px)}
+:focus-visible{outline:2px solid var(--sage);outline-offset:4px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:20;background:#fff;padding:8px 12px}
+.btn{display:inline-flex;align-items:center;gap:18px;min-height:48px;padding:0 10px 0 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:500 15px Geist,system-ui,sans-serif;border:1px solid var(--ink);white-space:nowrap}
+.btn .ar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s}
+.btn:hover .ar{transform:rotate(45deg);background:var(--sage)}
+.btn.small{min-height:42px;font-size:14.5px}
+.btn.light{background:#fff;color:var(--ink);border-color:#fff}.btn.light .ar{background:var(--ink);color:#fff}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:24px;min-height:80px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.03em;white-space:nowrap}
+.mark{width:28px;height:28px;flex:none}
+nav .back{margin-left:auto;font-size:15px;font-weight:500;text-decoration:none}
+nav .back:hover{color:var(--sage)}
+@media(max-width:560px){nav .back{display:none}nav .btn{margin-left:auto}}
+.hero{padding-bottom:40px}
+.hero .mono{color:var(--mute)}
+.hero h1{font-size:clamp(42px,7vw,84px);letter-spacing:-.055em;line-height:.98;margin:22px 0 26px;max-width:15ch}
+.hero p.l{font-size:19px;color:#3c403c;max-width:58ch;margin-bottom:30px}
+.card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);background:var(--ink);color:#fff;border-radius:22px;padding:clamp(24px,4vw,48px)}
+.card .mono{color:#8fa69a}
+.card h2{font-size:clamp(30px,3.8vw,44px);font-weight:500;margin:16px 0 14px;line-height:1.05}
+.card p{color:#b9bfba;font-size:16px;max-width:46ch}
+.card .btn{margin-top:26px}
+.card ul{list-style:none;margin:0;padding:0;border-top:1px solid #2b302c}
+.card li{padding:14px 0;border-bottom:1px solid #2b302c;color:#dfe3df;font-size:16px}
+@media(max-width:860px){.card{grid-template-columns:minmax(0,1fr)}}
+.sh{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid #cfd2ce;margin-bottom:clamp(32px,5vw,56px);color:var(--mute)}
+.h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.05em;margin-bottom:20px}
+.lede{color:var(--mute);max-width:54ch;margin-bottom:40px}
+.plans{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.plan{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) 136px;gap:24px;align-items:start;padding:26px 0;border-bottom:1px solid #cfd2ce}
+.plan h3{font-size:clamp(24px,2.6vw,30px);font-weight:500;letter-spacing:-.035em}
+.plan p{color:#4c504c;font-size:16px}
+.plan b{font-family:"Geist Mono",monospace;font-weight:500;font-size:16px;white-space:nowrap;padding-top:4px;text-align:right}
+@media(max-width:680px){.plan{grid-template-columns:minmax(0,1fr) auto}.plan p{grid-column:1/-1;grid-row:2}}
+.asks{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.asks h3{font-size:clamp(21px,2.2vw,26px);font-weight:500;letter-spacing:-.03em;line-height:1.15;margin-bottom:8px}
+.asks p{color:#4c504c;font-size:16px}
+.note a{text-underline-offset:3px}
+.asks{counter-reset:q}
+.asks li{counter-increment:q;display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1.15fr);gap:12px 24px;padding:22px 0;border-bottom:1px solid #cfd2ce}
+.asks li::before{content:counter(q);font-family:"Geist Mono",monospace;font-size:16px;padding-top:4px;color:var(--sage)}
+.asks h3{margin:0}
+.note{font-size:14.5px;color:var(--mute);margin-top:18px;max-width:64ch}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.step{border-radius:20px;padding:clamp(22px,3vw,34px);color:#fff;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.step:nth-child(1){background:#0b0c0b}.step:nth-child(2){background:#1d3a2c}.step:nth-child(3){background:#235640}.step:nth-child(4){background:#2b6a4c}
+.step .mono{color:rgba(255,255,255,.75)}
+.step h3{font-size:clamp(25px,2.7vw,32px);font-weight:500;margin-bottom:10px}
+.step p{color:rgba(255,255,255,.88);font-size:16px}
+@media(max-width:680px){.steps{grid-template-columns:minmax(0,1fr)}.step{min-height:0}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+.two h3{font-size:24px;font-weight:500;margin-bottom:16px;letter-spacing:-.03em}
+.two ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.two li{padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:680px){.two{grid-template-columns:minmax(0,1fr)}}
+.who{max-width:62ch;font-size:19px;color:#3c403c}
+.who+.who{margin-top:16px}
+.end h2{font-size:clamp(38px,6vw,68px);letter-spacing:-.05em;margin-bottom:22px;max-width:16ch}
+.end p{max-width:52ch;color:#3c403c;font-size:18px;margin-bottom:28px}
+.end .m{margin:22px 0 0;font-size:16px}
+footer{background:var(--ink);color:#a6ada7;padding:56px 0 40px;font-size:14px}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:flex-start}
+footer a{text-decoration:none;color:#fff}
+footer p{max-width:60ch}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn .ar{transition:none}}
+@media(max-width:760px){.asks li{grid-template-columns:32px minmax(0,1fr)}.asks li>p{grid-column:2}}
+.asks .why{margin-top:8px}
+.prompt{margin-top:44px;border:1px solid #cfd2ce;border-radius:18px;overflow:hidden}
+.prompt .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.prompt .top b{font-weight:500}
+.prompt button{font:500 14.5px Geist,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
+.prompt button:hover{background:var(--ink);color:#fff}
+.prompt pre{margin:0;padding:20px;font:14px/1.6 "Geist Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#2c302d;max-height:340px;overflow:auto;background:#fafbfa}
+.find{border-top:1px solid var(--ink);padding:34px 0 40px}
+.find h3{font-size:clamp(25px,3vw,36px);font-weight:500;letter-spacing:-.035em;line-height:1.08;margin:10px 0 24px}
+.find .mono{color:var(--sage)}
+.find dl{margin:0;display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px 24px}
+.find dt{color:var(--mute);font-size:15.5px}
+.find dd{margin:0;font-size:16.5px;color:#2c302d;overflow-wrap:anywhere}
+.find pre{margin:0;font:13.5px/1.6 "Geist Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7f5;border-radius:12px;padding:16px}
+@media(max-width:680px){.find dl{grid-template-columns:minmax(0,1fr);gap:4px}.find dd{margin-bottom:14px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><nav aria-label="Main">
+<a class="logo" href="/" aria-label="Sage &amp; Stone home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b0c0b"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1.5" fill="#fff"/></svg>Sage &amp; Stone</a>
+<a class="back" href="/design-review">About the review</a>
+<a class="btn small" href="/design-review#start">Get a review <span class="ar" aria-hidden="true">↗</span></a>
+</nav></div></header>
+
+<main id="main">
+<section class="hero"><div class="wrap">
+<p class="mono">Sample design review</p>
+<h1>We reviewed our <em>own</em> app</h1>
+<p class="l">Upright helps people track symptoms, medicines and a 15 minute standing test. We built it with AI tools and it is live on the App Store. This sample shows how a $99 review reads. It covers version 1.2.1, from the code of 20 December 2026.</p>
+</div></section>
+
+<div class="wrap"><div class="card">
+<div>
+<p class="mono">In short</p>
+<h2>Good on privacy. Weak on what happens later.</h2>
+<p>The app is careful about who can see what. The weak spots are about time: what happens when a medicine stops, a signal drops or the list gets long. Fix the first two before anything new.</p>
+</div>
+<div>
+<p class="mono" style="margin-bottom:16px">Order of work</p>
+<ul><li>1. Removing a medicine erases its history</li><li>2. The same dose can be saved twice</li><li>3. "Started at" is really "saved at"</li><li>4. A 15 minute test lives only on the screen</li><li>5. History stops at 500 entries without saying so</li></ul>
+</div>
+</div></div>
+
+<section><div class="wrap">
+<div class="sh mono"><span>(01)</span><span>Five decisions</span></div>
+<article class="find"><p class="mono">Finding 1 / Fix first</p><h3>Removing a medicine erases its history</h3><dl><dt>What the AI decided</dt><dd>Each "I took this" tick belongs to a medicine, and the database deletes the ticks whenever the medicine is removed.</dd><dt>What happens</dt><dd>Someone stops a tablet in March and tidies their list. Every record that they ever took it goes too, and it vanishes from the report they show their doctor. The app does warn them, but there is no way to stop a medicine and keep its past.</dd><dt>Where</dt><dd>build17.sql line 79 (on delete cascade), lib/meds.ts lines 54 to 58, app/medications.tsx lines 72 to 79</dd><dt>How we checked</dt><dd>We loaded the app's database setup on a test machine, added a medicine with two ticks and removed it. Zero ticks were left.</dd><dt>The fix</dt><dd>Add a "stopped on" date. Removing a medicine sets that date and hides it from today's list. The history stays. Keep a real delete for mistakes.</dd><dt>Prompt to fix it</dt><dd><pre>Add a nullable stopped_at column to medications as a new migration file. "Remove" in app/medications.tsx should set stopped_at instead of deleting the row. Today shows only medicines where stopped_at is null. Reports still include stopped medicines that have taken records in the period. Add a separate "Delete for good" action that keeps the current behaviour. Show me the migration before you run anything.</pre></dd></dl></article><article class="find"><p class="mono">Finding 2 / Fix first</p><h3>The same dose can be saved twice</h3><dl><dt>What the AI decided</dt><dd>When a quick entry (a dose, a drink, a symptom) can't be confirmed, the app takes it off the screen and offers a retry. The retry is a brand new entry.</dd><dt>What happens</dt><dd>On a weak signal the first save can reach the database while the reply gets lost. The person taps retry and now has two doses on record. The long standing test already guards against this. The quick entries don't.</dd><dt>Where</dt><dd>app/(tabs)/index.tsx lines 226 to 244, lib/meds.ts lines 60 to 68. The guarded version is in app/standing-test.tsx lines 440 to 448.</dd><dt>How we checked</dt><dd>From the code, plus a test that the database accepts two identical doses at the same second. We did not reproduce the lost reply on a phone.</dd><dt>The fix</dt><dd>Create the entry's ID on the phone before the first try and send the same ID on every retry. The database then refuses the copy.</dd><dt>Prompt to fix it</dt><dd><pre>For symptom_logs, intake_logs, bp_readings and medication_logs, generate the row id on the device once per tap and pass it through every retry. Use an insert that ignores a conflict on id, then read the row back. Keep the original logged_at or taken_at on retry. Add a test that sends the same entry twice and expects one row.</pre></dd></dl></article><article class="find"><p class="mono">Finding 3 / Fix soon</p><h3>"Started at" is really "saved at"</h3><dl><dt>What the AI decided</dt><dd>The start time of a 15 minute test is set at the moment the person presses save.</dd><dt>What happens</dt><dd>Every test is stamped about 15 minutes late or more. The app also records how active someone was in the two hours before the test. Because of the late stamp, that window includes the test itself, which a note in the code says it must not.</dd><dt>Where</dt><dd>app/standing-test.tsx line 419 sets it. Lines 109 to 111 and 455 rely on it being the real start.</dd><dt>How we checked</dt><dd>From the code. The only place the value is set is the save step.</dd><dt>The fix</dt><dd>Set the time when the test begins and keep it until the save. It is a small change. Old tests can stay as they are, with a note.</dd><dt>Prompt to fix it</dt><dd><pre>In app/standing-test.tsx set saveStartedAt when the supine timer starts, not in runSave. Keep using it as the key that stops duplicate saves. If a test is resumed or retried, do not reset it. Check that getActiveEnergyLast2h now ends at the true start. Do not rewrite existing rows.</pre></dd></dl></article><article class="find"><p class="mono">Finding 4 / Fix soon</p><h3>A 15 minute test lives only on the screen</h3><dl><dt>What the AI decided</dt><dd>Readings stay in the open screen's memory until the server confirms the save.</dd><dt>What happens</dt><dd>If there's no signal at the end, the app offers a retry, which is good. If the person closes the app first, or the phone does, the whole test is gone. These users may feel faint after standing, so they are unlikely to repeat it.</dd><dt>Where</dt><dd>app/standing-test.tsx lines 155 to 166 (readings), 469 (failed save), 528 to 543 (leaving)</dd><dt>How we checked</dt><dd>From the code. Nothing writes the readings to the phone's storage.</dd><dt>The fix</dt><dd>Save a draft on the phone after each reading. Offer to finish it next time the app opens. Clear it when the server confirms.</dd><dt>Prompt to fix it</dt><dd><pre>After every reading in app/standing-test.tsx, store the in-progress test as one draft on the device, including its real start time. On next launch, if a draft exists, offer "Save it" or "Discard". Delete the draft only after the insert is confirmed. Reuse the existing duplicate check.</pre></dd></dl></article><article class="find"><p class="mono">Finding 5 / Fix later</p><h3>History stops at 500 entries without saying so</h3><dl><dt>What the AI decided</dt><dd>The History screen loads the newest 500 symptom entries and nothing more.</dd><dt>What happens</dt><dd>Someone who logs eight symptoms a day passes 500 in about two months. Older days then drop off the screen with no message, so it looks like lost data. The entries are safe, and the Stats screen and the report read them correctly.</dd><dt>Where</dt><dd>lib/logs.ts lines 64 to 74, used in app/(tabs)/history.tsx line 63</dd><dt>How we checked</dt><dd>From the code. Another file, lib/paging.ts, already solves this for the report.</dd><dt>The fix</dt><dd>Load older entries as the person scrolls, or show "Load older" at the end.</dd><dt>Prompt to fix it</dt><dd><pre>Change History to load symptom logs in pages of 200 using the pattern in lib/paging.ts, fetching the next page when the list nears its end. Keep the order stable by logged_at then id. Show "You've reached the beginning" only when the last page is shorter than 200.</pre></dd></dl></article>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="sh mono"><span>(02)</span><span>Leave these alone</span></div>
+<h2 class="h2">Three good <em>decisions</em></h2>
+<p class="lede">A review should also stop you from fixing what isn't broken.</p>
+<ol class="asks"><li><h3>Each person can only reach their own rows</h3><p>The database itself checks this on every table with health data, so a mistake on a screen can't show one person's records to another.</p></li><li><h3>Location is rounded and never stored</h3><p>The app asks for weather near you with a position rounded to about a kilometre, keeps the temperature and drops the position.</p></li><li><h3>The paid lock is only on the phone, and that's fine here</h3><p>The report is made on the phone from the person's own data. A server check would add work and protect very little at this size.</p></li></ol>
+<p class="note">What we read: the app's code and its database setup. What we didn't: the live database, the app store accounts, and any version after 1.2.1. This is a review of design, not a security test.</p>
+</div></section>
+
+<section class="end" style="padding-top:0"><div class="wrap">
+<div class="sh mono"><span>(03)</span><span>Your turn</span></div>
+<h2>What did AI decide in <em>yours?</em></h2>
+<p>Five decisions, in plain English, with a prompt to fix each. $99, in 3 working days.</p>
+<a class="btn" href="/design-review#start">Get a review <span class="ar" aria-hidden="true">↗</span></a>
+</div></section>
+</main>
+
+<footer><div class="wrap row">
+<p>Sage &amp; Stone is an independent studio. A design review is an opinion on how your app is built, based on the code you share. It is not a security test and not a guarantee.</p>
+<span style="display:flex;gap:18px"><a href="/">sageandstone.in</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span>
+</div></footer>
+</body>
+</html>
