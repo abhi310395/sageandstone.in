@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        { source: "/ai-app-checks", destination: "/ai-app-checks.html" },
         { source: "/", destination: "/home.html" },
         { source: "/prtg-exit-calculator", destination: "/prtg-exit-calculator.html" },
         { source: "/drupal-upgrade", destination: "/drupal-upgrade.html" },
