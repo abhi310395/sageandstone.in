@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
         { source: "/design-review", destination: "/design-review.html" },
         { source: "/privacy", destination: "/privacy.html" },
         { source: "/terms", destination: "/terms.html" },
+        { source: "/refunds", destination: "/refunds.html" },
+        { source: "/contact", destination: "/contact.html" },
         { source: "/ai-agents", destination: "/ai-agents.html" },
         { source: "/blog/ai-agent-tests", destination: "/blog/ai-agent-tests.html" },
       ],
