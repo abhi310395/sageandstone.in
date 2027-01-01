@@ -32,13 +32,7 @@ section{padding-block:clamp(56px,8vw,104px)}
 .btn:hover .ar{transform:rotate(45deg);background:var(--sage)}
 .btn.small{min-height:42px;font-size:14.5px}
 .btn.light{background:#fff;color:var(--ink);border-color:#fff}.btn.light .ar{background:var(--ink);color:#fff}
-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;gap:24px;min-height:80px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.03em;white-space:nowrap}
 .mark{width:28px;height:28px;flex:none}
-nav .back{margin-left:auto;font-size:15px;font-weight:500;text-decoration:none}
-nav .back:hover{color:var(--sage)}
-@media(max-width:560px){nav .back{display:none}nav .btn{margin-left:auto}}
 .hero{padding-bottom:40px}
 .hero .mono{color:var(--mute)}
 .hero h1{font-size:clamp(42px,7vw,84px);letter-spacing:-.055em;line-height:.98;margin:22px 0 26px;max-width:15ch}
@@ -90,20 +84,27 @@ nav .back:hover{color:var(--sage)}
 .end h2{font-size:clamp(38px,6vw,68px);letter-spacing:-.05em;margin-bottom:22px;max-width:16ch}
 .end p{max-width:52ch;color:#3c403c;font-size:18px;margin-bottom:28px}
 .end .m{margin:22px 0 0;font-size:16px}
-footer{background:var(--ink);color:#a6ada7;padding:56px 0 40px;font-size:14px}
-footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:flex-start}
-footer a{text-decoration:none;color:#fff}
-footer p{max-width:60ch}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn .ar{transition:none}}
 </style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap"><nav aria-label="Main">
-<a class="logo" href="/" aria-label="Sage &amp; Stone home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b0c0b"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1.5" fill="#fff"/></svg>Sage &amp; Stone</a>
-<a class="back" href="/">Back to the studio</a>
-<a class="btn small" href="#check">Free check <span class="ar" aria-hidden="true">↗</span></a>
-</nav></div></header>
+<!-- menu: the same block is on every page -->
+<div class="ssn" role="banner"><div class="ssn-in">
+<a class="ssn-logo" href="/" aria-label="Sage &amp; Stone home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b0c0b"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1.5" fill="#fff"/></svg>Sage &amp; Stone</a>
+<button class="ssn-menu" type="button" aria-expanded="false" aria-controls="ssn-nav">Menu</button>
+<div class="ssn-nav" id="ssn-nav" role="navigation" aria-label="Main">
+<div class="ssn-item"><button class="ssn-top" type="button" aria-expanded="false" aria-controls="ssn-panel" aria-current="true">Services <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.2 5 6.8l3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="ssn-panel" id="ssn-panel"><div class="ssn-cols"><div><span class="ssn-h">Build something new</span><a class="ssn-l" href="/services#websites"><b>Websites</b><span>From ₹25,000</span></a><a class="ssn-l" href="/services#apps"><b>Mobile apps</b><span>From ₹1,50,000</span></a><a class="ssn-l" href="/services#crm"><b>CRMs and internal tools</b><span>From ₹60,000</span></a><a class="ssn-l" href="/ai-agents"><b>AI agents</b><span>From ₹15,000 per workflow</span></a></div><div><span class="ssn-h">Fix what you have</span><a class="ssn-l" href="/drupal-upgrade" aria-current="page"><b>Drupal check and upgrade</b><span>Free check, upgrade from $450</span></a><a class="ssn-l" href="/design-review"><b>Design review for AI-built apps</b><span>$99, in 3 working days</span></a></div><div><span class="ssn-h">Keep it running</span><a class="ssn-l" href="/services#support"><b>Monitoring and support</b><span>From ₹5,000 a month</span></a><a class="ssn-l" href="/services#drupal-care"><b>Monthly care for Drupal</b><span>$150 a month</span></a></div></div><div class="ssn-all"><a href="/services">All services and prices</a></div></div></div>
+<a class="ssn-top" href="/work">Work</a>
+<a class="ssn-top" href="/tools">Free tools</a>
+<a class="ssn-top" href="/about">About</a>
+<a class="ssn-cta ssn-only" href="#check">Free check</a>
+</div>
+<a class="ssn-cta" href="#check">Free check</a>
+</div></div>
+<!-- /menu -->
 
 <main id="main">
 <section class="hero"><div class="wrap">
@@ -202,9 +203,19 @@ footer p{max-width:60ch}
 </div></section>
 </main>
 
-<footer><div class="wrap row">
-<p>Sage &amp; Stone is an independent studio. It is not linked to or endorsed by the Drupal Association or Acquia. Drupal is a registered trademark of Dries Buytaert.</p>
-<span style="display:flex;flex-wrap:wrap;gap:8px 18px"><a href="/">sageandstone.in</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/contact">Contact</a></span>
-</div></footer>
+<!-- footer: the same block is on every page -->
+<div class="ssf" role="contentinfo"><div class="ssf-in">
+<div class="ssf-g">
+<div><a class="ssf-logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1f4d38"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1.5" fill="#fff"/></svg>Sage &amp; Stone</a><p>A founder-led software studio in Lucknow, India.</p><p><a href="mailto:abhishek@sageandstone.in">abhishek@sageandstone.in</a></p></div>
+<div><span class="ssf-h">Services</span><ul><li><a href="/services#websites">Websites</a></li><li><a href="/services#apps">Mobile apps</a></li><li><a href="/services#crm">CRMs</a></li><li><a href="/ai-agents">AI agents</a></li><li><a href="/drupal-upgrade">Drupal upgrade</a></li><li><a href="/design-review">Design review</a></li><li><a href="/services#support">Support</a></li></ul></div>
+<div><span class="ssf-h">Our products</span><ul><li><a href="https://apps.apple.com/in/app/upright-pots-tracker/id6787160633">Upright</a></li><li><a href="https://codename.co.in">CODENAME</a></li><li><a href="https://pawportal-production.vercel.app/auth/login">PawPortal</a></li></ul></div>
+<div><span class="ssf-h">Free tools</span><ul><li><a href="/prtg-exit-calculator">PRTG calculator</a></li><li><a href="/ai-app-checks">App check and course</a></li><li><a href="/drupal-upgrade#ask">Drupal questions</a></li><li><a href="/blog/ai-agent-tests">Testing AI agents</a></li></ul></div>
+<div><span class="ssf-h">Company</span><ul><li><a href="/work">Work</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="https://github.com/abhi310395">GitHub</a></li><li><a href="https://x.com/abhibuildsit">X</a></li></ul></div>
+</div>
+<p class="ssf-note">Sage &amp; Stone is an independent studio. It is not linked to or endorsed by the Drupal Association or Acquia. Drupal is a registered trademark of Dries Buytaert.</p>
+<div class="ssf-b"><span>© 2026 Sage &amp; Stone</span><span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a></span></div>
+</div></div>
+<script src="/site.js"></script>
+<!-- /footer -->
 </body>
 </html>
