@@ -1,0 +1,72 @@
+/* Gives the Drupal, design review, AI agents, PRTG, course, guide and legal pages the same look
+   as the rest of the site. Loaded after each page's own styles. */
+:root{--ink:#14211b;--mute:#4c5b53;--line:#d8e0db;--sage:#0c6b4b;--w:1248px}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink)}
+h1,h2,h3,.h2{font-family:inherit;letter-spacing:-.015em!important;line-height:1.14!important;text-wrap:balance}
+em,h1 em,h2 em{font:inherit!important;letter-spacing:inherit!important;color:inherit!important}
+.wrap{max-width:1248px;padding-inline:24px!important}
+.wrap.narrow{max-width:1248px}
+.mono{font:600 16px/1.5 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--sage)}
+section{padding-block:clamp(44px,5.4vw,76px)}
+main{padding-block:0 clamp(48px,6vw,84px)!important}
+.h2,main h2.h2{font-size:clamp(29px,3.2vw,42px);max-width:26ch;margin-bottom:16px}
+.lede,.note,.plan p,.hits p,.asks p{color:var(--mute)}
+.note{font-size:16px;max-width:78ch}
+.btn,.btn.small,.btn.line{border-radius:4px;min-height:52px;padding:0 24px;gap:10px;background:var(--sage);border:2px solid var(--sage)!important;color:#fff;font:600 17px/1.2 "IBM Plex Sans",system-ui,sans-serif}
+.btn:hover{background:#0c4a36;border-color:#0c4a36!important}
+.btn.line{background:transparent;color:inherit;border-color:currentColor!important}
+/* page top */
+.hero{background:#0c4a36;color:#fff;padding-block:clamp(40px,5vw,72px)!important}
+.hero .mono{color:#bfe3d1}
+.hero h1{font-size:clamp(36px,4.6vw,58px)!important;letter-spacing:-.02em!important;line-height:1.1!important;max-width:20ch;margin:12px 0 18px}
+.hero p.l,.hero .lead,.hero p:not(.mono){color:#dcebe4;font-size:clamp(18px,1.6vw,20px);max-width:62ch}
+.hero .btn{background:#ffc93c;border-color:#ffc93c!important;color:#14211b}.hero .btn:hover{background:#f2b705;border-color:#f2b705!important}
+.hero .btn.line{background:transparent;color:#fff;border-color:#fff!important}.hero .btn.line:hover{background:#fff;color:#0c4a36}
+.hero :focus-visible{outline-color:#ffc93c}
+.hero+.wrap{padding-top:clamp(32px,4vw,56px)}
+/* panels */
+.card,.calc{background:#08291e;border-radius:6px}
+.card .mono,.calc .mono{color:#bfe3d1}
+.card h2{font-size:clamp(26px,2.8vw,36px);font-weight:600}
+.card p{color:#cfe2d9;font-size:17px}.card ul,.card li{border-color:#1e4a3a}.card li{color:#fff;font-size:17px}
+.calc label,.bar,.facts div{color:#cfe2d9}.calc .hint,.fine{color:#a5bbb0}
+.calc textarea,.calc input,.calc select{background:#0e3a2b;border-color:#3a6a57;border-radius:4px}
+.calc textarea,.prompt pre{font-family:ui-monospace,Consolas,monospace}
+.calc textarea::placeholder,.calc input::placeholder{color:#a5bbb0}
+.chip{border-radius:4px;border-color:#5b8774;font-family:inherit}.chip.on{color:#0c4a36}
+.sub{color:#cfe2d9}.bar i{background:#5b8774;border-radius:2px;height:12px}.bar span:last-child{font-family:inherit;font-weight:600}.facts{border-color:#1e4a3a}
+.res .btn{background:#ffc93c;border-color:#ffc93c!important;color:#14211b}
+/* lists */
+.plans,.hits,.asks,.rows{border-top:3px solid var(--sage)}
+.plan,.hits li,.asks li,.row,.faq details,.shipped li{border-color:var(--line)}
+.plan h3,.row h3,.hits h3,.asks h3,.find h3{font-weight:600;font-size:clamp(21px,1.9vw,25px)}
+.plan b{font:600 19px/1.3 "IBM Plex Sans",system-ui,sans-serif;color:var(--sage);padding-top:2px}
+.hits b,.asks li::before,.row small,.c .n{font-family:inherit;font-weight:600;color:var(--sage)}
+.row p,.c p{color:var(--mute);font-size:17px}
+/* numbered steps */
+.step,.step:nth-child(n),.st,.st:nth-child(n){background:#f1f6f3!important;color:var(--ink);border-radius:6px;border-top:4px solid var(--sage);min-height:0;justify-content:flex-start;gap:10px}
+.step .mono,.st .mono,.st:nth-child(4) .mono{color:var(--sage)}
+.step h3,.st h3{font-size:23px;font-weight:600;margin:0 0 8px}
+.step p,.st p,.st:nth-child(4) p{color:var(--mute);font-size:16.5px}
+.c{border-radius:6px;background:#fff;border-color:var(--line)}
+.dark{background:#0c4a36}.dark .rows{border-color:#ffc93c}.dark .row{border-color:rgba(255,255,255,.22)}.dark .row small{color:#ffc93c}.dark .row p,.dark .top p{color:#dcebe4}.dark .mono{color:#bfe3d1}
+.prompt{border-radius:6px}.prompt button{border-radius:4px;border-color:var(--sage);color:var(--sage);font-family:inherit}.prompt button:hover{background:var(--sage)}
+.founder blockquote{font-size:clamp(20px,1.9vw,25px);letter-spacing:-.005em;line-height:1.45}
+.faq summary{letter-spacing:0;font-weight:600;font-size:18px}.faq summary::after{font-family:inherit}
+div.end{background:#0c4a36;border-radius:6px}.end h2{font-size:clamp(29px,3.2vw,42px)!important;max-width:22ch}
+div.end .btn{background:#ffc93c;border-color:#ffc93c!important;color:#14211b}
+div.end .btn:hover{background:#f2b705;border-color:#f2b705!important}
+.textpage div.end .btn+.btn{background:transparent;border-color:#fff!important;color:#fff}
+.end p{color:#dcebe4}section.end p{color:var(--mute)}
+.demo .vid{border-radius:6px}
+.cmp td+td,.cmp th+th{font-family:inherit}
+/* guide and legal pages */
+.band{background:#0c4a36;color:#fff;padding-block:clamp(36px,4.4vw,60px);margin-bottom:clamp(36px,4.4vw,60px)}
+.band .mono,.band .meta,.band .by{color:#bfe3d1!important;border-color:rgba(255,255,255,.25)!important}
+.band h1{font-size:clamp(34px,4.2vw,52px)!important;letter-spacing:-.02em!important;margin:10px 0 16px!important;max-width:24ch}
+.band .lead,.band p{color:#dcebe4!important;font-size:clamp(18px,1.5vw,19.5px)!important;max-width:66ch;margin-bottom:0}
+.textpage .wrap>*{max-width:760px}
+.textpage h2{font-weight:600}
+@media(max-width:600px){.plan b{text-align:left}}
+.end .btn{max-width:100%;overflow-wrap:anywhere;text-align:center}
+.dark .note{color:#dcebe4!important}

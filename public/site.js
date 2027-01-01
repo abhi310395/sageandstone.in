@@ -2,7 +2,7 @@
 (()=>{
   const bar=document.querySelector('.ssn');if(!bar)return;
   const item=bar.querySelector('.ssn-item'),svc=item.querySelector('button'),menu=bar.querySelector('.ssn-menu');
-  const wide=matchMedia('(min-width:821px)'),mouse=matchMedia('(hover:hover) and (pointer:fine)');
+  const wide=matchMedia('(min-width:901px)'),mouse=matchMedia('(hover:hover) and (pointer:fine)');
   const setSvc=on=>{item.classList.toggle('open',on);svc.setAttribute('aria-expanded',on)};
   const setMenu=on=>{bar.classList.toggle('open',on);menu.setAttribute('aria-expanded',on);menu.textContent=on?'Close':'Menu'};
   let t,byHover=0;

@@ -9,7 +9,7 @@
 <meta property="og:description" content="Paste your PRTG device list and see what a year costs at list price against flat month-to-month monitoring.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#ffffff;--ink:#0b0c0b;--mute:#6f736f;--line:#e4e6e3;--sage:#2b6a4c;--mint:#7fd1a5;--black:#0b0c0b;--w:1040px}
 *{box-sizing:border-box;min-width:0}
@@ -120,16 +120,17 @@ form input,form select{background:#f6f7f6;color:var(--ink);border:1px solid #d9d
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i,.btn .ar{transition:none}}
 </style>
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/pages.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <!-- menu: the same block is on every page -->
 <div class="ssn" role="banner"><div class="ssn-in">
-<a class="ssn-logo" href="/" aria-label="Sage &amp; Stone home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b0c0b"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1.5" fill="#fff"/></svg>Sage &amp; Stone</a>
+<a class="ssn-logo" href="/" aria-label="Sage &amp; Stone home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#0c4a36"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1" fill="#fff"/></svg><span><b>Sage &amp; Stone</b><i>Software and IT services</i></span></a>
 <button class="ssn-menu" type="button" aria-expanded="false" aria-controls="ssn-nav">Menu</button>
 <div class="ssn-nav" id="ssn-nav" role="navigation" aria-label="Main">
 <div class="ssn-item"><button class="ssn-top" type="button" aria-expanded="false" aria-controls="ssn-panel">Services <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.2 5 6.8l3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<div class="ssn-panel" id="ssn-panel"><div class="ssn-cols"><div><span class="ssn-h">Build something new</span><a class="ssn-l" href="/services#websites"><b>Websites</b><span>From ₹25,000</span></a><a class="ssn-l" href="/services#apps"><b>Mobile apps</b><span>From ₹1,50,000</span></a><a class="ssn-l" href="/services#crm"><b>CRMs and internal tools</b><span>From ₹60,000</span></a><a class="ssn-l" href="/ai-agents"><b>AI agents</b><span>From ₹15,000 per workflow</span></a></div><div><span class="ssn-h">Fix what you have</span><a class="ssn-l" href="/drupal-upgrade"><b>Drupal check and upgrade</b><span>Free check, upgrade from $450</span></a><a class="ssn-l" href="/design-review"><b>Design review for AI-built apps</b><span>$99, in 3 working days</span></a></div><div><span class="ssn-h">Keep it running</span><a class="ssn-l" href="/services#support"><b>Monitoring and support</b><span>From ₹5,000 a month</span></a><a class="ssn-l" href="/services#drupal-care"><b>Monthly care for Drupal</b><span>$150 a month</span></a></div></div><div class="ssn-all"><a href="/services">All services and prices</a></div></div></div>
+<div class="ssn-panel" id="ssn-panel"><div class="ssn-cols"><div><span class="ssn-h">Build</span><a class="ssn-l" href="/services#websites"><b>Website development</b><span>From ₹25,000</span></a><a class="ssn-l" href="/services#apps"><b>Mobile app development</b><span>From ₹1,50,000</span></a><a class="ssn-l" href="/services#crm"><b>CRM and internal tools</b><span>From ₹60,000</span></a><a class="ssn-l" href="/ai-agents"><b>AI agents and automation</b><span>From ₹15,000 per workflow</span></a></div><div><span class="ssn-h">Fix and upgrade</span><a class="ssn-l" href="/drupal-upgrade"><b>Drupal check and upgrade</b><span>Free check, upgrade from $450</span></a><a class="ssn-l" href="/design-review"><b>Design review of AI-built apps</b><span>$99, in 3 working days</span></a></div><div><span class="ssn-h">Support</span><a class="ssn-l" href="/services#support"><b>Monitoring and support</b><span>From ₹5,000 a month</span></a><a class="ssn-l" href="/services#drupal-care"><b>Monthly care for Drupal</b><span>$150 a month</span></a></div></div><div class="ssn-all"><a href="/services">See all services and prices</a></div></div></div>
 <a class="ssn-top" href="/work">Work</a>
 <a class="ssn-top" href="/tools" aria-current="true">Free tools</a>
 <a class="ssn-top" href="/about">About</a>
@@ -188,7 +189,7 @@ form input,form select{background:#f6f7f6;color:var(--ink);border:1px solid #d9d
         <div><b id="used">16%</b>of your licence's sensors in use</div>
         <div><b id="fit">PRTG 500</b>smallest PRTG plan for your sensors</div>
       </div>
-      <a class="btn" href="#waitlist" id="tolist">Join the waitlist with these numbers <span class="ar">↗</span></a>
+      <a class="btn" href="#waitlist" id="tolist">Join the waitlist with these numbers</a>
       <p class="fine">PRTG figures are Paessler's list prices, paid yearly, from paessler.com/pricing on 19 Dec 2026. Flat plans are our planned prices, billed month to month. The service isn't live yet.</p>
     </div>
   </div>
@@ -196,7 +197,7 @@ form input,form select{background:#f6f7f6;color:var(--ink);border:1px solid #d9d
 
 <section id="plans">
   <div class="wrap">
-    <div class="sh"><span class="mono">(01)</span><span class="mono">Planned prices</span></div>
+    
     <h2 class="h2">Pay for the devices you <em>watch</em></h2>
     <p class="lede">No block of sensors to buy up front, and no yearly or three-year contract. Stop in any month.</p>
     <ul class="plans" id="planlist"></ul>
@@ -210,7 +211,7 @@ form input,form select{background:#f6f7f6;color:var(--ink);border:1px solid #d9d
 
 <section id="how" style="padding-top:0">
   <div class="wrap">
-    <div class="sh"><span class="mono">(02)</span><span class="mono">How the switch is meant to work</span></div>
+    
     <h2 class="h2">Move in an <em>afternoon,</em> not a project</h2>
     <p class="lede">This is the plan for the service we're building. Sign-ups decide what comes first.</p>
     <div class="steps" id="steps"></div>
@@ -219,7 +220,7 @@ form input,form select{background:#f6f7f6;color:var(--ink);border:1px solid #d9d
 
 <section id="waitlist" style="padding-top:0">
   <div class="wrap">
-    <div class="sh"><span class="mono">(03)</span><span class="mono">Waitlist</span></div>
+    
     <div class="wl">
       <div>
         <h2>Get told when it's <em>ready</em></h2>
@@ -233,7 +234,7 @@ form input,form select{background:#f6f7f6;color:var(--ink);border:1px solid #d9d
         <div class="full"><label for="renew">When your licence renews</label><input id="renew" type="month" placeholder="e.g. 2027-03"></div>
         <label class="check full" for="share"><input id="share" type="checkbox"> I'd share my real device list for a free switch plan.</label>
         <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" tabindex="-1" autocomplete="off"></div>
-        <div class="full" style="display:flex;flex-wrap:wrap;gap:18px;align-items:center"><button type="submit" class="btn" id="join">Join the waitlist <span class="ar">↗</span></button><span id="wlmsg" aria-live="polite"></span></div>
+        <div class="full" style="display:flex;flex-wrap:wrap;gap:18px;align-items:center"><button type="submit" class="btn" id="join">Join the waitlist</button><span id="wlmsg" aria-live="polite"></span></div>
         <p class="priv full">Your answers and the numbers above go to Sage &amp; Stone only. We won't share them or email you about anything else.</p>
       </form>
     </div>
@@ -244,8 +245,8 @@ form input,form select{background:#f6f7f6;color:var(--ink);border:1px solid #d9d
 <!-- footer: the same block is on every page -->
 <div class="ssf" role="contentinfo"><div class="ssf-in">
 <div class="ssf-g">
-<div><a class="ssf-logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1f4d38"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1.5" fill="#fff"/></svg>Sage &amp; Stone</a><p>A founder-led software studio in Lucknow, India.</p><p><a href="mailto:abhishek@sageandstone.in">abhishek@sageandstone.in</a></p></div>
-<div><span class="ssf-h">Services</span><ul><li><a href="/services#websites">Websites</a></li><li><a href="/services#apps">Mobile apps</a></li><li><a href="/services#crm">CRMs</a></li><li><a href="/ai-agents">AI agents</a></li><li><a href="/drupal-upgrade">Drupal upgrade</a></li><li><a href="/design-review">Design review</a></li><li><a href="/services#support">Support</a></li></ul></div>
+<div><a class="ssf-logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#0c6b4b"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1" fill="#fff"/></svg>Sage &amp; Stone</a><p>Software development and IT support from Lucknow, India.</p><p><a href="mailto:abhishek@sageandstone.in">abhishek@sageandstone.in</a></p></div>
+<div><span class="ssf-h">Services</span><ul><li><a href="/services#websites">Websites</a></li><li><a href="/services#apps">Mobile apps</a></li><li><a href="/services#crm">CRM and internal tools</a></li><li><a href="/ai-agents">AI agents</a></li><li><a href="/drupal-upgrade">Drupal upgrade</a></li><li><a href="/design-review">Design review</a></li><li><a href="/services#support">Monitoring and support</a></li></ul></div>
 <div><span class="ssf-h">Our products</span><ul><li><a href="https://apps.apple.com/in/app/upright-pots-tracker/id6787160633">Upright</a></li><li><a href="https://codename.co.in">CODENAME</a></li><li><a href="https://pawportal-production.vercel.app/auth/login">PawPortal</a></li></ul></div>
 <div><span class="ssf-h">Free tools</span><ul><li><a href="/prtg-exit-calculator">PRTG calculator</a></li><li><a href="/ai-app-checks">App check and course</a></li><li><a href="/drupal-upgrade#ask">Drupal questions</a></li><li><a href="/blog/ai-agent-tests">Testing AI agents</a></li></ul></div>
 <div><span class="ssf-h">Company</span><ul><li><a href="/work">Work</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="https://github.com/abhi310395">GitHub</a></li><li><a href="https://x.com/abhibuildsit">X</a></li></ul></div>
