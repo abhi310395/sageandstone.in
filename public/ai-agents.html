@@ -7,7 +7,7 @@
 <meta name="description" content="Sage & Stone builds AI agents that handle routine orders, enquiries, documents and IT alerts, hand people the decisions, and are tested before they go live.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#0b0c0b;--mute:#6f736f;--line:#e4e6e3;--sage:#2b6a4c;--mint:#7fd1a5;--black:#0b0c0b}
 *{box-sizing:border-box}
@@ -16,18 +16,10 @@ a{color:inherit}
 h1,h2,h3,p{margin:0}
 .wrap{max-width:1080px;margin:0 auto;padding-inline:24px}
 .narrow{max-width:760px}
-header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);z-index:5}
-nav{display:flex;align-items:center;gap:24px;min-height:76px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.03em}
-.logo svg{width:28px;height:28px}
-nav .links{margin-left:auto;display:flex;gap:22px;font-size:15px;font-weight:500}
-nav .links a{text-decoration:none}
-nav .links a:hover{color:var(--sage)}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:12px 20px;font-size:15px;font-weight:500;transition:background .25s}
 .btn:hover{background:var(--sage)}
 .btn.line{background:#fff;color:var(--ink)}
 .btn.line:hover{background:var(--mint)}
-@media(max-width:640px){nav .links .hide{display:none}}
 .mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--sage)}
 .hero{padding-block:clamp(64px,10vw,128px) clamp(48px,7vw,88px)}
@@ -97,40 +89,48 @@ section{padding-block:clamp(48px,7vw,88px)}
 .end .cta{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .end .read{color:#fff;font-size:15px}
 @media(max-width:760px){.end{grid-template-columns:minmax(0,1fr)}}
-footer{border-top:1px solid var(--line);padding:26px 0 34px;font-size:13.5px;color:#7d857f;margin-top:clamp(48px,7vw,88px)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-footer a{text-decoration:none}footer a:hover{color:var(--ink)}
-footer .fl{display:flex;gap:18px;flex-wrap:wrap}
 :focus-visible{outline:2px solid var(--sage);outline-offset:4px;border-radius:4px}
 </style>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/pages.css">
 </head>
 <body>
-<header><div class="wrap"><nav aria-label="Main">
-<a class="logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b0c0b"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1.5" fill="#fff"/></svg>Sage &amp; Stone</a>
-<div class="links"><a class="hide" href="/#services">Services</a><a class="hide" href="/#work">Work</a><a href="/blog/ai-agent-tests">Notes</a></div>
-<a class="btn" href="mailto:abhishek@sageandstone.in?subject=AI%20agent%20project">Let's talk <span aria-hidden="true">↗</span></a>
-</nav></div></header>
+<!-- menu: the same block is on every page -->
+<div class="ssn" role="banner"><div class="ssn-in">
+<a class="ssn-logo" href="/" aria-label="Sage &amp; Stone home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#0c4a36"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1" fill="#fff"/></svg><span><b>Sage &amp; Stone</b><i>Software and IT services</i></span></a>
+<button class="ssn-menu" type="button" aria-expanded="false" aria-controls="ssn-nav">Menu</button>
+<div class="ssn-nav" id="ssn-nav" role="navigation" aria-label="Main">
+<div class="ssn-item"><button class="ssn-top" type="button" aria-expanded="false" aria-controls="ssn-panel" aria-current="true">Services <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.2 5 6.8l3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="ssn-panel" id="ssn-panel"><div class="ssn-cols"><div><span class="ssn-h">Build</span><a class="ssn-l" href="/services#websites"><b>Website development</b><span>From ₹25,000</span></a><a class="ssn-l" href="/services#apps"><b>Mobile app development</b><span>From ₹1,50,000</span></a><a class="ssn-l" href="/services#crm"><b>CRM and internal tools</b><span>From ₹60,000</span></a><a class="ssn-l" href="/ai-agents" aria-current="page"><b>AI agents and automation</b><span>From ₹15,000 per workflow</span></a></div><div><span class="ssn-h">Fix and upgrade</span><a class="ssn-l" href="/drupal-upgrade"><b>Drupal check and upgrade</b><span>Free check, upgrade from $450</span></a><a class="ssn-l" href="/design-review"><b>Design review of AI-built apps</b><span>$99, in 3 working days</span></a></div><div><span class="ssn-h">Support</span><a class="ssn-l" href="/services#support"><b>Monitoring and support</b><span>From ₹5,000 a month</span></a><a class="ssn-l" href="/services#drupal-care"><b>Monthly care for Drupal</b><span>$150 a month</span></a></div></div><div class="ssn-all"><a href="/services">See all services and prices</a></div></div></div>
+<a class="ssn-top" href="/work">Work</a>
+<a class="ssn-top" href="/tools">Free tools</a>
+<a class="ssn-top" href="/about">About</a>
+<a class="ssn-cta ssn-only" href="/contact">Contact us</a>
+</div>
+<a class="ssn-cta" href="/contact">Contact us</a>
+</div></div>
+<!-- /menu -->
 
 <main id="main">
-<div class="wrap hero">
-  <span class="mono">Services / AI agents</span>
+<div class="hero"><div class="wrap">
+  <span class="mono">AI agents and automation</span>
   <h1>AI agents that do the routine work, and <em>know when to stop.</em></h1>
   <p class="lead">We build agents that read your orders, enquiries, documents or alerts, handle the repeatable part, and pass a person anything that needs judgement. Every agent is tested on your real cases before it goes live, and watched like any production system after.</p>
   <div class="cta">
-    <a class="btn" href="mailto:abhishek@sageandstone.in?subject=AI%20agent%20project">Tell us the task <span aria-hidden="true">↗</span></a>
+    <a class="btn" href="mailto:abhishek@sageandstone.in?subject=AI%20agent%20project">Tell us the task</a>
     <a class="btn line" style="border:1px solid var(--ink)" href="#how">How we build them</a>
   </div>
-</div>
+</div></div>
 
-<section style="padding-top:0" id="demo">
+<section id="demo">
   <div class="wrap">
-    <div class="sh"><span class="mono">(Demo)</span><span class="mono">Watch one work</span></div>
+    
     <div class="demo">
       <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/iWoAJQtlWfI" title="AI customer service agent built in n8n, a Sage &amp; Stone demo" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
       <div>
         <h2 class="h2">A customer service agent, <em>built in n8n.</em></h2>
         <p>It answers customer questions from live order and customer data, and remembers the conversation so people don't have to repeat themselves.</p>
-        <p><a href="https://youtube.com/shorts/iWoAJQtlWfI">Watch on YouTube <span aria-hidden="true">↗</span></a></p>
+        <p><a href="https://youtube.com/shorts/iWoAJQtlWfI">Watch on YouTube</a></p>
       </div>
     </div>
   </div>
@@ -138,7 +138,7 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
 
 <section style="padding-top:0">
   <div class="wrap">
-    <div class="sh"><span class="mono">(01)</span><span class="mono">What an agent can take off your plate</span></div>
+    
     <div class="top">
       <h2 class="h2">Work that follows <em>the same steps</em> every time.</h2>
       <p>A good first agent does one job your team repeats every day. It doesn't need to be clever. It needs to be right, fast and easy to check.</p>
@@ -155,7 +155,7 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
 
 <section id="how" class="dark">
   <div class="wrap">
-    <div class="sh"><span class="mono">(02)</span><span class="mono">Tested before it's trusted</span></div>
+    
     <div class="top">
       <h2 class="h2">How we keep an agent from <em>getting it wrong.</em></h2>
       <p>A demo that works on three examples proves very little. What matters is how the agent behaves on the hundredth message, the odd one, and the one written in a hurry.</p>
@@ -173,7 +173,7 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
 
 <section>
   <div class="wrap">
-    <div class="sh"><span class="mono">(03)</span><span class="mono">Running cost</span></div>
+    
     <div class="top">
       <h2 class="h2">Cheap to run, <em>month after month.</em></h2>
       <p>AI usage is billed by the amount of text processed. A careless agent can cost many times what it needs to. We design for the monthly bill from day one.</p>
@@ -189,7 +189,7 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
 
 <section style="padding-top:0">
   <div class="wrap">
-    <div class="sh"><span class="mono">(04)</span><span class="mono">Built to keep running</span></div>
+    <h2 class="h2">Built to keep running</h2>
     <div class="cards">
       <div class="c"><span class="n">Long jobs</span><h3>Picks up where it stopped</h3><p>Work that takes hours, like going through a backlog or moving records between systems, is split into steps with saved progress. If something fails halfway, it resumes instead of starting over.</p></div>
       <div class="c"><span class="n">Monitoring</span><h3>Watched like production</h3><p>Errors, slow runs and unusual spending raise an alert, and the team watches for them 24/7, with a reply to urgent issues within 4 hours. Every week we check a sample of the agent's decisions by hand.</p></div>
@@ -201,7 +201,7 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
 
 <section style="padding-top:0">
   <div class="wrap">
-    <div class="sh"><span class="mono">(05)</span><span class="mono">How a project runs</span></div>
+    <h2 class="h2">How a project runs</h2>
     <div class="steps">
       <div class="st"><span class="mono">Step 1</span><h3>Pick one task</h3><p>We choose the job worth automating first and collect real examples of it.</p></div>
       <div class="st"><span class="mono">Step 2</span><h3>Prototype</h3><p>A working version on your examples, with its test score and a running cost estimate.</p></div>
@@ -214,7 +214,7 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
 
 <section style="padding-top:0">
   <div class="wrap">
-    <div class="sh"><span class="mono">(06)</span><span class="mono">Who builds it</span></div>
+    <h2 class="h2">Who builds it</h2>
     <div class="founder">
       <div>
         <blockquote>"I've spent seven years in enterprise operations: watching alerts, running incidents and writing the root-cause report after something broke, most recently for healthcare systems. I build agents with the same habit. Assume it will fail somehow, find out before your customers do, and write down what changed."</blockquote>
@@ -223,9 +223,9 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
       <div>
         <span class="mono">Software I've shipped and still run</span>
         <ul class="shipped" style="margin-top:14px">
-          <li><a href="https://apps.apple.com/in/app/upright-pots-tracker/id6787160633">Upright ↗</a><span>iOS app with subscriptions, live on the App Store</span></li>
-          <li><a href="/prtg-exit-calculator">PRTG exit calculator ↗</a><span>Monitoring cost calculator for IT teams</span></li>
-          <li><a href="https://codename.co.in">CODENAME ↗</a><span>Made-to-order store with online checkout</span></li>
+          <li><a href="https://apps.apple.com/in/app/upright-pots-tracker/id6787160633">Upright</a><span>iOS app with subscriptions, live on the App Store</span></li>
+          <li><a href="/prtg-exit-calculator">PRTG exit calculator</a><span>Monitoring cost calculator for IT teams</span></li>
+          <li><a href="https://codename.co.in">CODENAME</a><span>Made-to-order store with online checkout</span></li>
         </ul>
       </div>
     </div>
@@ -234,7 +234,7 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
 
 <section style="padding-top:0">
   <div class="wrap narrow">
-    <div class="sh"><span class="mono">(07)</span><span class="mono">Questions</span></div>
+    <h2 class="h2">Questions</h2>
     <div class="faq">
       <details><summary>Will an agent replace my staff?</summary><p>That's rarely the goal. An agent takes the repetitive part of a job, like typing details from one place into another, so your people spend their time on customers and decisions.</p></details>
       <details><summary>What happens when it makes a mistake?</summary><p>It will, sometimes, like any person or system. That's why risky actions need approval, every run is recorded, and each mistake is added to the test set with a fix. You'll know what happened and what changed.</p></details>
@@ -252,13 +252,25 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
       <p>Send a short description and a few real examples. We'll tell you honestly whether an agent is the right fix, or whether a simpler tool would do.</p>
     </div>
     <div class="cta">
-      <a class="btn line" href="mailto:abhishek@sageandstone.in?subject=AI%20agent%20project">Email abhishek@sageandstone.in <span aria-hidden="true">↗</span></a>
+      <a class="btn line" href="mailto:abhishek@sageandstone.in?subject=AI%20agent%20project">Email abhishek@sageandstone.in</a>
       <a class="read" href="/blog/ai-agent-tests">Read: Why your AI agent needs tests →</a>
     </div>
   </div>
 </div>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Sage &amp; Stone</span><span class="fl"><a href="/">Home</a><a href="/blog/ai-agent-tests">Notes</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/contact">Contact</a></span></div></footer>
+<!-- footer: the same block is on every page -->
+<div class="ssf" role="contentinfo"><div class="ssf-in">
+<div class="ssf-g">
+<div><a class="ssf-logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#0c6b4b"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1" fill="#fff"/></svg>Sage &amp; Stone</a><p>Software development and IT support from Lucknow, India.</p><p><a href="mailto:abhishek@sageandstone.in">abhishek@sageandstone.in</a></p></div>
+<div><span class="ssf-h">Services</span><ul><li><a href="/services#websites">Websites</a></li><li><a href="/services#apps">Mobile apps</a></li><li><a href="/services#crm">CRM and internal tools</a></li><li><a href="/ai-agents">AI agents</a></li><li><a href="/drupal-upgrade">Drupal upgrade</a></li><li><a href="/design-review">Design review</a></li><li><a href="/services#support">Monitoring and support</a></li></ul></div>
+<div><span class="ssf-h">Our products</span><ul><li><a href="https://apps.apple.com/in/app/upright-pots-tracker/id6787160633">Upright</a></li><li><a href="https://codename.co.in">CODENAME</a></li><li><a href="https://pawportal-production.vercel.app/auth/login">PawPortal</a></li></ul></div>
+<div><span class="ssf-h">Free tools</span><ul><li><a href="/prtg-exit-calculator">PRTG calculator</a></li><li><a href="/ai-app-checks">App check and course</a></li><li><a href="/drupal-upgrade#ask">Drupal questions</a></li><li><a href="/blog/ai-agent-tests">Testing AI agents</a></li></ul></div>
+<div><span class="ssf-h">Company</span><ul><li><a href="/work">Work</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="https://github.com/abhi310395">GitHub</a></li><li><a href="https://x.com/abhibuildsit">X</a></li></ul></div>
+</div>
+<div class="ssf-b"><span>© 2026 Sage &amp; Stone</span><span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a></span></div>
+</div></div>
+<script src="/site.js"></script>
+<!-- /footer -->
 </body>
 </html>

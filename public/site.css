@@ -1,0 +1,72 @@
+/* Shared menu and footer for every page. Class names start with ssn- (menu) and ssf- (footer)
+   so they don't clash with each page's own styles. */
+.ssn,.ssn *,.ssf,.ssf *{box-sizing:border-box;min-width:0}
+.ssn{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #d8e0db;font:500 16px/1.4 "IBM Plex Sans",system-ui,sans-serif;color:#14211b;letter-spacing:0;text-align:left}
+.ssn-in,.ssn-cols,.ssn-all,.ssf-in{max-width:1248px;margin:0 auto;padding-inline:24px}
+.ssn-in{display:flex;align-items:center;gap:24px;min-height:76px}
+.ssn a{text-decoration:none;color:inherit}
+.ssn .ssn-logo{display:flex;align-items:center;gap:11px;white-space:nowrap;line-height:1.15}
+.ssn-logo svg{width:36px;height:36px;flex:none}
+.ssn-logo b{display:block;font-weight:600;font-size:19px;letter-spacing:-.01em}
+.ssn-logo i{display:block;font-style:normal;font-weight:400;font-size:13px;color:#56655d}
+.ssn-nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+.ssn .ssn-top,.ssn .ssn-menu{appearance:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;margin:0;border:0;border-radius:4px;background:transparent;color:#14211b;font:500 16px/1 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.ssn .ssn-top:hover,.ssn .ssn-top[aria-expanded=true]{background:#eaf2ed;color:#0c4a36}
+.ssn .ssn-top[aria-current]{color:#0c4a36;box-shadow:inset 0 -3px 0 #0c6b4b;border-radius:0}
+.ssn-top svg{width:10px;height:10px;transition:transform .2s}
+.ssn-top[aria-expanded=true] svg{transform:rotate(180deg)}
+.ssn .ssn-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:4px;background:#ffc93c;color:#14211b;font-weight:600;font-size:16px;white-space:nowrap;transition:background .15s}
+.ssn .ssn-cta:hover{background:#f2b705}
+.ssn .ssn-menu{display:none;margin-left:auto;border:1px solid #b9c6be}
+.ssn :focus-visible{outline:3px solid #0c6b4b;outline-offset:2px}
+.ssf :focus-visible{outline:3px solid #ffc93c;outline-offset:3px}
+.ssn-panel{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid #d8e0db;box-shadow:0 24px 32px -24px rgba(12,40,30,.35)}
+.ssn-item.open .ssn-panel{display:block}
+.ssn-cols{padding-block:26px 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.ssn-h{display:block;font-size:15px;font-weight:600;color:#0c6b4b;margin:0 0 6px;padding:0 12px 10px;border-bottom:1px solid #d8e0db}
+.ssn .ssn-l{display:block;padding:10px 12px;border-radius:4px}
+.ssn .ssn-l:hover{background:#eaf2ed}
+.ssn-l b{display:block;font-weight:600;font-size:16.5px}
+.ssn-l span{display:block;font-weight:400;font-size:14.5px;color:#56655d;margin-top:1px}
+.ssn-l[aria-current] b{color:#0c6b4b}
+.ssn-all{padding-bottom:22px}
+.ssn .ssn-all a{display:inline-block;padding:10px 12px;color:#0c6b4b;font-weight:600}
+.ssn .ssn-all a:hover{text-decoration:underline;text-underline-offset:4px}
+.ssn .ssn-only{display:none}
+@media(max-width:900px){
+ .ssn-in{min-height:66px;gap:12px}
+ .ssn .ssn-menu{display:inline-flex}
+ .ssn-nav{display:none;position:absolute;left:0;right:0;top:100%;margin:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:6px 24px 28px;max-height:calc(100dvh - 67px);overflow:auto;border-bottom:1px solid #d8e0db;box-shadow:0 24px 32px -24px rgba(12,40,30,.35)}
+ .ssn.open .ssn-nav{display:flex}
+ .ssn .ssn-top{min-height:56px;padding:0;border-radius:0;font-size:19px;justify-content:space-between;width:100%;border-bottom:1px solid #d8e0db}
+ .ssn .ssn-top:hover,.ssn .ssn-top[aria-expanded=true]{background:transparent}
+ .ssn .ssn-top[aria-current]{box-shadow:none;color:#0c6b4b}
+ .ssn-top svg{width:13px;height:13px}
+ .ssn-panel{position:static;border:0;box-shadow:none}
+ .ssn-cols{grid-template-columns:minmax(0,1fr);gap:20px;padding:18px 0 4px}
+ .ssn-h,.ssn .ssn-l,.ssn .ssn-all a{padding-inline:0}
+ .ssn .ssn-l:hover{background:transparent}
+ .ssn-all{padding:0 0 12px;border-bottom:1px solid #d8e0db}
+ .ssn .ssn-only{display:inline-flex;justify-content:center;min-height:52px;margin-top:22px;font-size:17px}
+}
+@media(max-width:600px){.ssn .ssn-cta:not(.ssn-only){display:none}}
+
+.ssf{background:#08291e;color:#b6c9bf;font:400 16px/1.5 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:0;text-align:left}
+.ssf-in{padding-block:64px 32px}
+.ssf a{color:#e6efea;text-decoration:none}
+.ssf a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.ssf-g{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:36px 28px}
+.ssf .ssf-logo{display:inline-flex;align-items:center;gap:11px;color:#fff;font-weight:600;font-size:19px}
+.ssf .ssf-logo:hover{text-decoration:none}
+.ssf-logo svg{width:36px;height:36px}
+.ssf .ssf-g p{color:#b6c9bf;margin:14px 0 0;max-width:28ch;font-size:16px}
+.ssf-h{display:block;color:#fff;font-weight:600;font-size:16px;margin-bottom:8px}
+.ssf ul{list-style:none;margin:0;padding:0}
+.ssf li{margin:0}
+.ssf li a{display:inline-block;padding:5px 0;color:#b6c9bf}
+.ssf .ssf-note{margin:44px 0 0;max-width:82ch;font-size:14.5px;color:#93aa9f}
+.ssf-b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:44px;padding-top:22px;border-top:1px solid #1e4a3a;font-size:15px;color:#93aa9f}
+.ssf-b span{display:flex;flex-wrap:wrap;gap:8px 22px}
+@media(max-width:900px){.ssf-g{grid-template-columns:repeat(2,minmax(0,1fr))}.ssf-g>div:first-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.ssn *{transition:none!important}}
+@media print{.ssn,.ssf{display:none}}

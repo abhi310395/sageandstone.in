@@ -1,0 +1,17 @@
+/* Course page only: same font, colours and shapes as the rest of the site. */
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;color:#14211b}
+main>section,.lesson>section,.dark>section{width:min(1200px,calc(100% - 48px))}
+h1,h2{letter-spacing:-.018em;line-height:1.12;font-size:clamp(29px,3.2vw,42px)}
+h1{font-size:clamp(36px,4.4vw,56px)}
+h3{letter-spacing:-.01em}
+em{font:inherit;letter-spacing:inherit;color:inherit}
+small,.tag{font:600 16px/1.5 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#0c6b4b}
+main button,.cta{font:600 17px/1.2 "IBM Plex Sans",system-ui,sans-serif;border-radius:4px;background:#0c6b4b;padding:16px 24px}
+main button:hover,.cta:hover{background:#0c4a36}
+main img{border-radius:6px}.panel{border-radius:6px;box-shadow:none;border:1px solid #d8e0db}
+.lesson{background:#f1f6f3}.muted{color:#4c5b53;font-size:16px}
+main>section:first-child{background:#0c4a36;color:#fff;box-shadow:0 0 0 100vmax #0c4a36;clip-path:inset(0 -100vmax)}
+main>section:first-child .tag,main>section:first-child .muted{color:#bfe3d1}
+main>section:first-child .cta{background:#ffc93c;color:#14211b}
+.dark{background:#0c4a36}.dark .cta{background:#ffc93c;color:#14211b}.dark small{color:#bfe3d1}
+.price{color:#0c6b4b}

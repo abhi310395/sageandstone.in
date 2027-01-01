@@ -7,19 +7,13 @@
 <meta name="description" content="Refund and cancellation policy for digital products sold on sageandstone.in.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#0b0c0b;--mute:#6f736f;--line:#e4e6e3;--sage:#2b6a4c}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:760px;margin:0 auto;padding-inline:24px}
-header{border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;gap:24px;min-height:80px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.03em}
-.logo svg{width:28px;height:28px}
-nav .back{margin-left:auto;font-size:15px;font-weight:500;text-decoration:none}
-nav .back:hover{color:var(--sage)}
 main{padding-block:clamp(56px,8vw,104px)}
 .mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 h1{margin:14px 0 18px;font-weight:600;letter-spacing:-.04em;line-height:1;font-size:clamp(44px,7vw,76px)}
@@ -30,24 +24,35 @@ p{margin:0 0 14px}
 ul{padding-left:20px;margin:0 0 14px}
 li{margin-bottom:6px}
 .lead{font-size:19px;color:var(--ink)}
-footer{border-top:1px solid var(--line);padding:26px 0 34px;font-size:13.5px;color:#7d857f}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .links{display:flex;flex-wrap:wrap;gap:8px 18px}
 :focus-visible{outline:2px solid var(--sage);outline-offset:4px;border-radius:4px}
 </style>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/pages.css">
 </head>
-<body>
-<header><div class="wrap"><nav>
-<a class="logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b0c0b"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1.5" fill="#fff"/></svg>Sage &amp; Stone</a>
-<a class="back" href="/">Back to the studio</a>
-</nav></div></header>
-<main><div class="wrap">
+<body class="textpage">
+<!-- menu: the same block is on every page -->
+<div class="ssn" role="banner"><div class="ssn-in">
+<a class="ssn-logo" href="/" aria-label="Sage &amp; Stone home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#0c4a36"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1" fill="#fff"/></svg><span><b>Sage &amp; Stone</b><i>Software and IT services</i></span></a>
+<button class="ssn-menu" type="button" aria-expanded="false" aria-controls="ssn-nav">Menu</button>
+<div class="ssn-nav" id="ssn-nav" role="navigation" aria-label="Main">
+<div class="ssn-item"><button class="ssn-top" type="button" aria-expanded="false" aria-controls="ssn-panel">Services <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.2 5 6.8l3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="ssn-panel" id="ssn-panel"><div class="ssn-cols"><div><span class="ssn-h">Build</span><a class="ssn-l" href="/services#websites"><b>Website development</b><span>From ₹25,000</span></a><a class="ssn-l" href="/services#apps"><b>Mobile app development</b><span>From ₹1,50,000</span></a><a class="ssn-l" href="/services#crm"><b>CRM and internal tools</b><span>From ₹60,000</span></a><a class="ssn-l" href="/ai-agents"><b>AI agents and automation</b><span>From ₹15,000 per workflow</span></a></div><div><span class="ssn-h">Fix and upgrade</span><a class="ssn-l" href="/drupal-upgrade"><b>Drupal check and upgrade</b><span>Free check, upgrade from $450</span></a><a class="ssn-l" href="/design-review"><b>Design review of AI-built apps</b><span>$99, in 3 working days</span></a></div><div><span class="ssn-h">Support</span><a class="ssn-l" href="/services#support"><b>Monitoring and support</b><span>From ₹5,000 a month</span></a><a class="ssn-l" href="/services#drupal-care"><b>Monthly care for Drupal</b><span>$150 a month</span></a></div></div><div class="ssn-all"><a href="/services">See all services and prices</a></div></div></div>
+<a class="ssn-top" href="/work">Work</a>
+<a class="ssn-top" href="/tools">Free tools</a>
+<a class="ssn-top" href="/about">About</a>
+<a class="ssn-cta ssn-only" href="/contact">Contact us</a>
+</div>
+<a class="ssn-cta" href="/contact">Contact us</a>
+</div></div>
+<!-- /menu -->
+<main><div class="band"><div class="wrap">
 <span class="mono">Last updated 29 December 2026</span>
 <h1>Refunds and <em>cancellation</em></h1>
 <p class="lead">This policy covers the digital products we sell on this site, such as the book bundle <a href="/ai-app-checks">What AI decided for you</a>. All sales are final.</p>
 
-<h2>Why sales are final</h2>
+</div></div>
+<div class="wrap"><h2>Why sales are final</h2>
 <p>You're buying digital files that we email to you once you've paid. They can't be handed back, so we don't offer refunds if you change your mind. The product's page lists what's in the bundle, and you can try one check there for free before you buy.</p>
 
 <h2>If something goes wrong</h2>
@@ -66,6 +71,18 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <h2>Studio work</h2>
 <p>Our services, such as design reviews and client projects, aren't sold through this checkout. What you and we agree for that work applies to it.</p>
 </div></main>
-<footer><div class="wrap"><span>© 2026 Sage &amp; Stone</span><span class="links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/contact">Contact</a><a href="mailto:abhishek@sageandstone.in">abhishek@sageandstone.in</a></span></div></footer>
+<!-- footer: the same block is on every page -->
+<div class="ssf" role="contentinfo"><div class="ssf-in">
+<div class="ssf-g">
+<div><a class="ssf-logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#0c6b4b"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1" fill="#fff"/></svg>Sage &amp; Stone</a><p>Software development and IT support from Lucknow, India.</p><p><a href="mailto:abhishek@sageandstone.in">abhishek@sageandstone.in</a></p></div>
+<div><span class="ssf-h">Services</span><ul><li><a href="/services#websites">Websites</a></li><li><a href="/services#apps">Mobile apps</a></li><li><a href="/services#crm">CRM and internal tools</a></li><li><a href="/ai-agents">AI agents</a></li><li><a href="/drupal-upgrade">Drupal upgrade</a></li><li><a href="/design-review">Design review</a></li><li><a href="/services#support">Monitoring and support</a></li></ul></div>
+<div><span class="ssf-h">Our products</span><ul><li><a href="https://apps.apple.com/in/app/upright-pots-tracker/id6787160633">Upright</a></li><li><a href="https://codename.co.in">CODENAME</a></li><li><a href="https://pawportal-production.vercel.app/auth/login">PawPortal</a></li></ul></div>
+<div><span class="ssf-h">Free tools</span><ul><li><a href="/prtg-exit-calculator">PRTG calculator</a></li><li><a href="/ai-app-checks">App check and course</a></li><li><a href="/drupal-upgrade#ask">Drupal questions</a></li><li><a href="/blog/ai-agent-tests">Testing AI agents</a></li></ul></div>
+<div><span class="ssf-h">Company</span><ul><li><a href="/work">Work</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="https://github.com/abhi310395">GitHub</a></li><li><a href="https://x.com/abhibuildsit">X</a></li></ul></div>
+</div>
+<div class="ssf-b"><span>© 2026 Sage &amp; Stone</span><span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a></span></div>
+</div></div>
+<script src="/site.js"></script>
+<!-- /footer -->
 </body>
 </html>
