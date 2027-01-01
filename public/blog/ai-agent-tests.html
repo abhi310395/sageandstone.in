@@ -7,7 +7,7 @@
 <meta name="description" content="A demo proves an AI agent can work. A test set shows how often it does. What to test, how to score it, and five questions to ask whoever builds your agent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#0b0c0b;--mute:#6f736f;--line:#e4e6e3;--sage:#2b6a4c;--mint:#7fd1a5}
 *{box-sizing:border-box}
@@ -40,31 +40,33 @@ li b{color:var(--ink)}
 :focus-visible{outline:2px solid var(--sage);outline-offset:4px;border-radius:4px}
 </style>
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/pages.css">
 </head>
-<body>
+<body class="textpage">
 <!-- menu: the same block is on every page -->
 <div class="ssn" role="banner"><div class="ssn-in">
-<a class="ssn-logo" href="/" aria-label="Sage &amp; Stone home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b0c0b"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1.5" fill="#fff"/></svg>Sage &amp; Stone</a>
+<a class="ssn-logo" href="/" aria-label="Sage &amp; Stone home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#0c4a36"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1" fill="#fff"/></svg><span><b>Sage &amp; Stone</b><i>Software and IT services</i></span></a>
 <button class="ssn-menu" type="button" aria-expanded="false" aria-controls="ssn-nav">Menu</button>
 <div class="ssn-nav" id="ssn-nav" role="navigation" aria-label="Main">
 <div class="ssn-item"><button class="ssn-top" type="button" aria-expanded="false" aria-controls="ssn-panel">Services <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.2 5 6.8l3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<div class="ssn-panel" id="ssn-panel"><div class="ssn-cols"><div><span class="ssn-h">Build something new</span><a class="ssn-l" href="/services#websites"><b>Websites</b><span>From ₹25,000</span></a><a class="ssn-l" href="/services#apps"><b>Mobile apps</b><span>From ₹1,50,000</span></a><a class="ssn-l" href="/services#crm"><b>CRMs and internal tools</b><span>From ₹60,000</span></a><a class="ssn-l" href="/ai-agents"><b>AI agents</b><span>From ₹15,000 per workflow</span></a></div><div><span class="ssn-h">Fix what you have</span><a class="ssn-l" href="/drupal-upgrade"><b>Drupal check and upgrade</b><span>Free check, upgrade from $450</span></a><a class="ssn-l" href="/design-review"><b>Design review for AI-built apps</b><span>$99, in 3 working days</span></a></div><div><span class="ssn-h">Keep it running</span><a class="ssn-l" href="/services#support"><b>Monitoring and support</b><span>From ₹5,000 a month</span></a><a class="ssn-l" href="/services#drupal-care"><b>Monthly care for Drupal</b><span>$150 a month</span></a></div></div><div class="ssn-all"><a href="/services">All services and prices</a></div></div></div>
+<div class="ssn-panel" id="ssn-panel"><div class="ssn-cols"><div><span class="ssn-h">Build</span><a class="ssn-l" href="/services#websites"><b>Website development</b><span>From ₹25,000</span></a><a class="ssn-l" href="/services#apps"><b>Mobile app development</b><span>From ₹1,50,000</span></a><a class="ssn-l" href="/services#crm"><b>CRM and internal tools</b><span>From ₹60,000</span></a><a class="ssn-l" href="/ai-agents"><b>AI agents and automation</b><span>From ₹15,000 per workflow</span></a></div><div><span class="ssn-h">Fix and upgrade</span><a class="ssn-l" href="/drupal-upgrade"><b>Drupal check and upgrade</b><span>Free check, upgrade from $450</span></a><a class="ssn-l" href="/design-review"><b>Design review of AI-built apps</b><span>$99, in 3 working days</span></a></div><div><span class="ssn-h">Support</span><a class="ssn-l" href="/services#support"><b>Monitoring and support</b><span>From ₹5,000 a month</span></a><a class="ssn-l" href="/services#drupal-care"><b>Monthly care for Drupal</b><span>$150 a month</span></a></div></div><div class="ssn-all"><a href="/services">See all services and prices</a></div></div></div>
 <a class="ssn-top" href="/work">Work</a>
 <a class="ssn-top" href="/tools" aria-current="true">Free tools</a>
 <a class="ssn-top" href="/about">About</a>
-<a class="ssn-cta ssn-only" href="/contact">Contact</a>
+<a class="ssn-cta ssn-only" href="/contact">Contact us</a>
 </div>
-<a class="ssn-cta" href="/contact">Contact</a>
+<a class="ssn-cta" href="/contact">Contact us</a>
 </div></div>
 <!-- /menu -->
 
-<main><article class="wrap">
+<main><div class="band"><div class="wrap">
 <span class="mono">Notes / AI agents</span>
 <h1>Why your AI agent needs <em>tests</em> before it goes live</h1>
 <p class="lead">A demo proves an agent can get something right. A test set tells you how often it does. Only one of those should decide whether it talks to your customers.</p>
 <div class="by"><span>Abhishek Singh, founder</span><span aria-hidden="true">·</span><span>21 December 2026</span><span aria-hidden="true">·</span><span>6 minute read</span></div>
 
-<p>Picture this. Someone builds an agent to answer customer enquiries. In the demo it's impressive: it reads three sample emails, writes three polite, accurate replies, and everyone agrees it should go live on Monday.</p>
+</div></div>
+<article class="wrap"><p>Picture this. Someone builds an agent to answer customer enquiries. In the demo it's impressive: it reads three sample emails, writes three polite, accurate replies, and everyone agrees it should go live on Monday.</p>
 <p>By Wednesday it has told a customer that an out-of-stock item ships tomorrow, replied in English to a message written in Hindi, and offered a discount nobody approved. Nothing was wrong with the model. The problem was that nobody had checked it on more than three emails.</p>
 <p>Ordinary software behaves the same way every time you give it the same input. An AI agent doesn't. Ask it the same thing twice and you can get two slightly different answers. So the useful question isn't "does it work?" but "how often does it get this right, and what does it do when it doesn't?" The only honest way to answer that is to test it.</p>
 
@@ -116,7 +118,7 @@ li b{color:var(--ink)}
   <h2>Thinking about an agent for <em>your</em> team?</h2>
   <p>Sage &amp; Stone builds agents for orders, enquiries, documents and IT alerts, each one tested on your real cases before it goes live.</p>
   <div class="row">
-    <a class="btn" href="/ai-agents">See how we build them <span aria-hidden="true">↗</span></a>
+    <a class="btn" href="/ai-agents">See how we build them</a>
     <a class="btn ghost" href="mailto:abhishek@sageandstone.in?subject=AI%20agent%20project">Email us</a>
   </div>
 </div>
@@ -125,8 +127,8 @@ li b{color:var(--ink)}
 <!-- footer: the same block is on every page -->
 <div class="ssf" role="contentinfo"><div class="ssf-in">
 <div class="ssf-g">
-<div><a class="ssf-logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1f4d38"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1.5" fill="#fff"/></svg>Sage &amp; Stone</a><p>A founder-led software studio in Lucknow, India.</p><p><a href="mailto:abhishek@sageandstone.in">abhishek@sageandstone.in</a></p></div>
-<div><span class="ssf-h">Services</span><ul><li><a href="/services#websites">Websites</a></li><li><a href="/services#apps">Mobile apps</a></li><li><a href="/services#crm">CRMs</a></li><li><a href="/ai-agents">AI agents</a></li><li><a href="/drupal-upgrade">Drupal upgrade</a></li><li><a href="/design-review">Design review</a></li><li><a href="/services#support">Support</a></li></ul></div>
+<div><a class="ssf-logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#0c6b4b"/><path d="M11 27c0-9 6.5-15 18-15-1.2 11.5-7.5 17.5-18 15Z" fill="#7fd1a5"/><rect x="24" y="24" width="7" height="7" rx="1" fill="#fff"/></svg>Sage &amp; Stone</a><p>Software development and IT support from Lucknow, India.</p><p><a href="mailto:abhishek@sageandstone.in">abhishek@sageandstone.in</a></p></div>
+<div><span class="ssf-h">Services</span><ul><li><a href="/services#websites">Websites</a></li><li><a href="/services#apps">Mobile apps</a></li><li><a href="/services#crm">CRM and internal tools</a></li><li><a href="/ai-agents">AI agents</a></li><li><a href="/drupal-upgrade">Drupal upgrade</a></li><li><a href="/design-review">Design review</a></li><li><a href="/services#support">Monitoring and support</a></li></ul></div>
 <div><span class="ssf-h">Our products</span><ul><li><a href="https://apps.apple.com/in/app/upright-pots-tracker/id6787160633">Upright</a></li><li><a href="https://codename.co.in">CODENAME</a></li><li><a href="https://pawportal-production.vercel.app/auth/login">PawPortal</a></li></ul></div>
 <div><span class="ssf-h">Free tools</span><ul><li><a href="/prtg-exit-calculator">PRTG calculator</a></li><li><a href="/ai-app-checks">App check and course</a></li><li><a href="/drupal-upgrade#ask">Drupal questions</a></li><li><a href="/blog/ai-agent-tests">Testing AI agents</a></li></ul></div>
 <div><span class="ssf-h">Company</span><ul><li><a href="/work">Work</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="https://github.com/abhi310395">GitHub</a></li><li><a href="https://x.com/abhibuildsit">X</a></li></ul></div>
